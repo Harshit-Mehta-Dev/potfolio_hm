@@ -3,10 +3,46 @@ import anime from 'animejs';
 import { ArrowDown, ArrowUpRight, Cloud, Mail } from 'lucide-react';
 import { AnimatedLogo } from './components/AnimatedLogo';
 import { HandDrawnBox } from './components/HandDrawnBox';
+import { GridPulse } from './components/ui/grid-pulse';
+import { StickerBomb } from './components/ui/sticker-bomb';
+import { WavyBarsBg } from './components/WavyBarsBg';
 
 export default function App() {
   const aboutRef = useRef<HTMLElement | null>(null);
+  const headerRunnerRef = useRef<SVGPathElement | null>(null);
   const [aboutProgress, setAboutProgress] = useState(0);
+  const [isDark, setIsDark] = useState(() => localStorage.getItem('hm-theme') === 'dark');
+
+  const playDrawerSound = () => {
+    try {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(110, now + 0.18);
+
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.21);
+    } catch {
+      // Ignore if audio is blocked
+    }
+  };
+
+  useEffect(() => {
+    document.body.classList.toggle('dark-mode', isDark);
+    localStorage.setItem('hm-theme', isDark ? 'dark' : 'light');
+  }, [isDark]);
 
   useEffect(() => {
     anime
@@ -18,6 +54,16 @@ export default function App() {
         delay: anime.stagger(90),
         duration: 800,
       });
+
+    if (headerRunnerRef.current) {
+      anime({
+        targets: headerRunnerRef.current,
+        strokeDashoffset: [0, -2400],
+        duration: 5000,
+        loop: true,
+        easing: 'linear',
+      });
+    }
   }, []);
 
   useEffect(() => {
@@ -58,70 +104,135 @@ export default function App() {
 
   return (
     <div>
-      {/* SLIDE 1: Clean Landing Hero (No Photo Here) */}
-      <section
-        style={{
-          minHeight: '100vh',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-        }}
-      >
-        {/* Top Navigation */}
-        <header
+      {/* SLIDE 1: Clean Landing Hero with Tech StickerBomb */}
+      <StickerBomb id="home" initial={10} limit={22} size={0.82}>
+        {/* Top Navigation with Hand-Drawn Ruffled Lines & Looping Runner */}
+        <div
           style={{
             width: '100%',
-            maxWidth: '1160px',
-            margin: '0 auto',
-            padding: '1.75rem 2rem',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
+            maxWidth: '1440px',
+            margin: '1.25rem auto 0',
+            padding: '0 2rem',
           }}
         >
-          <div
-            className="fade-in"
+          <header
             style={{
+              position: 'relative',
+              width: '100%',
+              padding: '1.4rem 1.8rem',
               display: 'flex',
               alignItems: 'center',
-              gap: '0.75rem',
-              fontFamily: 'Syne, sans-serif',
-              fontSize: '1.5rem',
-              fontWeight: 800,
-              letterSpacing: '-0.02em',
-              color: '#FFFFFF',
-              opacity: 0,
+              justifyContent: 'space-between',
+              gap: '1.5rem',
+              background: 'rgba(255, 255, 255, 0.08)',
+              backdropFilter: 'blur(8px)',
+              borderRadius: '16px',
             }}
           >
-            <AnimatedLogo />
-            <span>HM.</span>
-          </div>
+            {/* Hand-Drawn Ruffled SVG Border + Looping Runner */}
+            <svg
+              viewBox="0 0 1200 84"
+              preserveAspectRatio="none"
+              style={{
+                position: 'absolute',
+                inset: '-5px',
+                width: 'calc(100% + 10px)',
+                height: 'calc(100% + 10px)',
+                pointerEvents: 'none',
+                overflow: 'visible',
+              }}
+            >
+              <path
+                d="M 14 10 Q 300 3 600 9 T 1186 8 Q 1195 42 1188 74 Q 900 80 600 74 T 12 76 Q 5 42 14 10 Z"
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.42)"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M 18 6 Q 320 12 620 5 T 1182 12 Q 1190 45 1184 78 Q 880 72 580 79 T 16 72 Q 10 38 18 6 Z"
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.28)"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                ref={headerRunnerRef}
+                d="M 14 10 Q 300 3 600 9 T 1186 8 Q 1195 42 1188 74 Q 900 80 600 74 T 12 76 Q 5 42 14 10 Z"
+                fill="none"
+                stroke="#FFFFFF"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+                strokeDasharray="180 2220"
+                style={{ filter: 'drop-shadow(0 0 8px rgba(255,255,255,0.85))' }}
+              />
+            </svg>
 
-          <nav
-            className="fade-in"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '2rem',
-              opacity: 0,
-            }}
-          >
-            {['About', 'Projects', 'Skills', 'Contact'].map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                style={{
-                  color: 'rgba(255, 255, 255, 0.88)',
-                  textDecoration: 'none',
-                  fontSize: '0.95rem',
-                  fontWeight: 500,
-                }}
-              >
-                {item}
-              </a>
-            ))}
-          </nav>
-        </header>
+            <div
+              className="fade-in"
+              style={{
+                position: 'relative',
+                zIndex: 2,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.75rem',
+                fontFamily: 'Syne, sans-serif',
+                fontSize: '1.45rem',
+                fontWeight: 800,
+                letterSpacing: '-0.02em',
+                color: '#FFFFFF',
+                opacity: 0,
+                flexShrink: 0,
+              }}
+            >
+              <AnimatedLogo isDark={isDark} onToggle={() => setIsDark((d) => !d)} />
+              <span>
+                HM<span className="hm-dot">.</span>
+              </span>
+            </div>
+
+            <nav
+              className="fade-in"
+              style={{
+                position: 'relative',
+                zIndex: 2,
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'flex-end',
+                gap: '1.25rem',
+                opacity: 0,
+              }}
+            >
+              {[
+                { label: 'Home', href: '#home' },
+                { label: 'About', href: '#about' },
+                { label: 'Tech Stack / Skills', href: '#skills' },
+                { label: 'Certifications', href: '#certifications' },
+                { label: 'Projects', href: '#projects' },
+                { label: 'Achievements', href: '#achievements' },
+                { label: 'Education', href: '#education' },
+                { label: 'Contact', href: '#contact' },
+              ].map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  style={{
+                    color: 'rgba(255, 255, 255, 0.9)',
+                    textDecoration: 'none',
+                    fontSize: '0.88rem',
+                    fontWeight: 500,
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </header>
+        </div>
 
         {/* Hero Content */}
         <div
@@ -226,32 +337,65 @@ export default function App() {
           <span>© {new Date().getFullYear()} Harshit Mehta · Cloud Computing</span>
           <a
             href="#about"
+            onClick={playDrawerSound}
             style={{
+              position: 'relative',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.4rem',
+              gap: '0.45rem',
+              padding: '0.5rem 1.15rem',
+              borderRadius: '999px',
               color: '#FFFFFF',
               textDecoration: 'none',
               fontWeight: 500,
             }}
           >
+            <svg
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                pointerEvents: 'none',
+                overflow: 'visible',
+              }}
+            >
+              <rect
+                className="scroll-pill-dash"
+                x="1"
+                y="1"
+                width="calc(100% - 2px)"
+                height="calc(100% - 2px)"
+                rx="20"
+                ry="20"
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.78)"
+                strokeWidth="1.6"
+                strokeDasharray="6 5"
+              />
+            </svg>
             Scroll down <ArrowDown size={14} />
           </a>
         </div>
-      </section>
+      </StickerBomb>
 
       {/* SLIDE 2: About Me (Left Hand-Drawn Box) + Scroll-Zoom Photo (Right Side) */}
       <section
         id="about"
         ref={aboutRef}
         style={{
+          position: 'relative',
           minHeight: '100vh',
           display: 'flex',
           alignItems: 'center',
+          overflow: 'hidden',
         }}
       >
+        <WavyBarsBg isDark={isDark} />
         <div
           style={{
+            position: 'relative',
+            zIndex: 2,
             width: '100%',
             maxWidth: '1160px',
             margin: '0 auto',
@@ -354,6 +498,19 @@ export default function App() {
           </div>
         </div>
         </div>
+      </section>
+
+      {/* SLIDE 3: Tech Stack / Skills with GridPulse Background */}
+      <section
+        id="skills"
+        style={{
+          position: 'relative',
+          minHeight: '100vh',
+          width: '100%',
+          overflow: 'hidden',
+        }}
+      >
+        <GridPulse />
       </section>
     </div>
   );
