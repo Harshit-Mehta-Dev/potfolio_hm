@@ -4,6 +4,21 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      react-runtime:
+        patterns:
+          - react
+          - react-dom
+          - '@types/react'
+          - '@types/react-dom'
+      vite-toolchain:
+        patterns:
+          - vite
+          - '@vitejs/plugin-react'
+    ignore:
+      - dependency-name: animejs
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: github-actions
     directory: /
     schedule:

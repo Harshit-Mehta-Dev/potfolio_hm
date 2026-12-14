@@ -77,9 +77,9 @@ npm run cf:preview
 npm run cf:deploy
 ```
 
-Manual deployments use Wrangler's local authentication store. Automated production deployments run from GitHub Actions after `npm audit` and the production build pass on pushes to `main`.
+Cloudflare Workers Builds is connected to this repository and deploys pushes to `main`. Wrangler's `build.command` runs `npm run build` before uploading `dist/`. GitHub Actions independently runs `npm audit` and the production build on pushes and pull requests; it also deploys when `CLOUDFLARE_API_TOKEN` is configured. If that optional secret is absent, the deploy step is skipped because Cloudflare Workers Builds already handles production deployment.
 
-Before the first automated deployment, add `CLOUDFLARE_API_TOKEN` under the repository's **Settings → Secrets and variables → Actions**. Create a Cloudflare token with Workers Editor access scoped to this Worker/account. The Worker name and public account ID are in `wrangler.jsonc`; the API token must stay in GitHub's secret store and must never be committed or pasted into chat.
+To enable the optional GitHub Actions deploy as well, add `CLOUDFLARE_API_TOKEN` under the repository's **Settings → Secrets and variables → Actions**. Create a Cloudflare token with Workers Editor access scoped to this Worker/account. The Worker name and public account ID are in `wrangler.jsonc`; the API token must stay in GitHub's secret store and must never be committed or pasted into chat.
 
 ## Repository checks
 
