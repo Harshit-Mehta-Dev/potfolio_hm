@@ -64,9 +64,9 @@ Open **http://localhost:5173/** in your browser.
 
 ## Cloudflare deployment
 
-The production site is hosted on Cloudflare Pages at:
+The production site is hosted on Cloudflare Workers at:
 
-https://harshit-mehta-cloud-portfolio.pages.dev
+https://harshit-mehta-cloud-portfolio.portfolio-hm.workers.dev
 
 Install the locked dependencies and build or deploy with:
 
@@ -77,11 +77,11 @@ npm run cf:preview
 npm run cf:deploy
 ```
 
-GitHub Actions runs `npm audit` and the production build on pushes and pull requests to `main`, then deploys successful pushes to the Cloudflare Pages project. Cloudflare Pages keeps production and preview deployment history in the dashboard.
+GitHub Actions runs `npm audit` and the production build on pushes and pull requests to `main`, then deploys successful pushes to the Worker. Wrangler's `build.command` builds the Vite output before uploading static assets. View version history under **Workers & Pages → harshit-mehta-cloud-portfolio → Deployments**.
 
-The deploy job reads `CLOUDFLARE_API_TOKEN` from the GitHub environment named `CLOUDFLARE_API_TOKEN`. Keep the token in GitHub's environment secret store; never commit or paste it into chat.
+The deploy job reads `CLOUDFLARE_API_TOKEN` from the GitHub environment named `CLOUDFLARE_API_TOKEN`. Use a least-privilege token for this Worker and keep it in GitHub's environment secret store; never commit or paste it into chat.
 
-The previous Workers deployment remains available at `https://harshit-mehta-cloud-portfolio.portfolio-hm.workers.dev` until it is removed from Cloudflare. Disconnect the old Worker from its Git repository under **Workers & Pages → Worker → Settings → Builds → Disconnect** to stop its duplicate Cloudflare Builds runs. This does not remove the separate Pages project.
+To make GitHub Actions the only automatic deployer, disconnect the Worker from Cloudflare Workers Builds under **Workers & Pages → Worker → Settings → Builds → Disconnect**. The Worker and its deployment history remain available.
 
 ## Repository checks
 
