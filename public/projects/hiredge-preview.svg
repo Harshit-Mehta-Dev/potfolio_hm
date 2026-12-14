@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6f4f0"/><stop offset="1" stop-color="#d8ecea"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d16c4d"/><stop offset="1" stop-color="#e28d62"/></linearGradient>
+    <clipPath id="mark"><circle cx="118" cy="95" r="34"/></clipPath>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <path d="M0 560C220 515 360 605 565 550s350-67 535-8 320 66 500 5v353H0Z" fill="#cfe5df" opacity=".55"/>
+  <rect x="88" y="30" width="1424" height="840" rx="34" fill="#fbfaf7" stroke="#dedbd3" stroke-width="2"/>
+  <image href="/projects/hiredge-mark.png" x="84" y="61" width="68" height="68" clip-path="url(#mark)" preserveAspectRatio="xMidYMid slice"/>
+  <text x="166" y="105" font-family="Arial,sans-serif" font-size="33" font-weight="700" fill="#17191d">Hiredge</text>
+  <rect x="289" y="76" width="30" height="30" rx="12" fill="#f1e9e1"/><text x="299" y="98" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#bd6848">β</text>
+  <g font-family="Arial,sans-serif" font-size="19" fill="#55585c">
+    <text x="570" y="101">Overview</text><text x="700" y="101">About</text><text x="800" y="101">FAQ Drawer</text><text x="954" y="101">Feedback</text><text x="1080" y="101">Help Desk</text>
+  </g>
+  <rect x="560" y="228" width="480" height="43" rx="22" fill="#f5e9e2" stroke="#ead3c7"/>
+  <text x="800" y="256" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#b76549">Thoughtful, Human-Centered Career Intelligence</text>
+  <text x="800" y="385" text-anchor="middle" font-family="Arial,sans-serif" font-size="74" font-weight="700" fill="#17191d">Bridge the gap with</text>
+  <text x="800" y="470" text-anchor="middle" font-family="Arial,sans-serif" font-size="78" font-weight="700" fill="url(#accent)">Hiredge</text>
+  <path d="M583 400q90-13 180 0" fill="none" stroke="#d18769" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+  <text x="800" y="574" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" fill="#55585c">Connecting candidates and recruiters through deep understanding,</text>
+  <text x="800" y="614" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" fill="#55585c">genuine dialogue, and transparent evaluation — bringing empathy</text>
+  <text x="800" y="654" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" fill="#55585c">and clarity to every hiring decision.</text>
+  <circle cx="742" cy="720" r="3" fill="#d28b6e"/><circle cx="782" cy="730" r="3" fill="#d28b6e"/><circle cx="822" cy="730" r="3" fill="#d28b6e"/><circle cx="862" cy="720" r="3" fill="#d28b6e"/>
+</svg>

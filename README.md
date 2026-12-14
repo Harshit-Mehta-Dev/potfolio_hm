@@ -62,6 +62,29 @@ Open **http://localhost:5173/** in your browser.
 
 ---
 
+## Cloudflare deployment
+
+The production site is hosted on Cloudflare Workers at:
+
+https://harshit-mehta-cloud-portfolio.portfolio-hm.workers.dev
+
+Install the locked dependencies and build or deploy with:
+
+```bash
+npm ci
+npm run build
+npm run cf:preview
+npm run cf:deploy
+```
+
+Authenticate with Wrangler before deploying. Keep Cloudflare credentials in Wrangler's local authentication store or in your deployment provider's secret store; never commit API tokens or `.env` files.
+
+## Repository checks
+
+GitHub Actions runs `npm audit` and the production build for pushes and pull requests to `main`. Dependabot checks the npm dependencies and GitHub Actions versions weekly.
+
+---
+
 <div align="center">
 
 <!-- Animated Solar-Flare Wave Footer -->

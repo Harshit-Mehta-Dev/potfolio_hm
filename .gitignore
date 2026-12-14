@@ -2,3 +2,15 @@ node_modules
 dist
 .DS_Store
 *.local
+.env
+.env.*
+!.env.example
+.dev.vars*
+.wrangler/
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519

@@ -6,11 +6,15 @@ import { HandDrawnBox } from './components/HandDrawnBox';
 import { GridPulse } from './components/ui/grid-pulse';
 import { StickerBomb } from './components/ui/sticker-bomb';
 import { WavyBarsBg } from './components/WavyBarsBg';
+import { TechCloudSection } from './components/TechCloudSection';
+import { CertificateCarousel } from './components/CertificateCarousel';
+import { FaqDrawer } from './components/ui/faq-drawer';
 
 export default function App() {
   const aboutRef = useRef<HTMLElement | null>(null);
   const headerRunnerRef = useRef<SVGPathElement | null>(null);
   const [aboutProgress, setAboutProgress] = useState(0);
+  const [aboutVisible, setAboutVisible] = useState(false);
   const [isDark, setIsDark] = useState(() => localStorage.getItem('hm-theme') === 'dark');
 
   const playDrawerSound = () => {
@@ -93,6 +97,16 @@ export default function App() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
+  }, []);
+
+  useEffect(() => {
+    const section = aboutRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setAboutVisible(entry.isIntersecting && entry.intersectionRatio >= 0.2);
+    }, { threshold: [0, 0.2, 0.45] });
+    observer.observe(section);
+    return () => observer.disconnect();
   }, []);
 
   // Bell-curve scroll zoom: hidden (0) -> FULL reveal at center (1) -> hidden as you scroll past (0)
@@ -308,9 +322,15 @@ export default function App() {
               opacity: 0,
             }}
           >
-            <button className="btn-primary">
-              View Projects <ArrowUpRight size={18} />
-            </button>
+            <a
+              className="btn-primary"
+              href="https://harshitmehta1012.wixsite.com/webportfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ textDecoration: 'none' }}
+            >
+              See My Builds <ArrowUpRight size={18} />
+            </a>
             <button className="btn-secondary">
               <Mail size={17} />
               Contact Me
@@ -383,6 +403,7 @@ export default function App() {
       <section
         id="about"
         ref={aboutRef}
+        className={aboutVisible ? 'about-section about-section-visible' : 'about-section'}
         style={{
           position: 'relative',
           minHeight: '100vh',
@@ -408,8 +429,9 @@ export default function App() {
         >
         {/* Left: Crazy Hand-Drawn Sketchy Box with About Me */}
         <HandDrawnBox>
-          <div
+          <div className="about-reveal"
             style={{
+              ['--about-index' as string]: 0,
               fontSize: '0.82rem',
               fontWeight: 700,
               letterSpacing: '0.12em',
@@ -421,8 +443,9 @@ export default function App() {
             About Me
           </div>
 
-          <h2
+          <h2 className="about-reveal"
             style={{
+              ['--about-index' as string]: 1,
               fontFamily: 'Syne, sans-serif',
               fontSize: 'clamp(2rem, 3.6vw, 2.8rem)',
               fontWeight: 800,
@@ -433,8 +456,9 @@ export default function App() {
             Building the backbone of modern cloud.
           </h2>
 
-          <p
+          <p className="about-reveal"
             style={{
+              ['--about-index' as string]: 2,
               fontSize: '1.05rem',
               lineHeight: 1.7,
               color: 'rgba(255, 255, 255, 0.92)',
@@ -446,8 +470,9 @@ export default function App() {
             across AWS, Kubernetes, and Terraform.
           </p>
 
-          <p
+          <p className="about-reveal"
             style={{
+              ['--about-index' as string]: 3,
               fontSize: '1rem',
               lineHeight: 1.7,
               color: 'rgba(255, 255, 255, 0.86)',
@@ -500,7 +525,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* SLIDE 3: Tech Stack / Skills with GridPulse Background */}
+      {/* SLIDE 3: Tech Stack / Skills with GridPulse Background + Cloud Cards */}
       <section
         id="skills"
         style={{
@@ -508,9 +533,69 @@ export default function App() {
           minHeight: '100vh',
           width: '100%',
           overflow: 'hidden',
+          display: 'flex',
+          alignItems: 'center',
         }}
       >
         <GridPulse />
+        <TechCloudSection isDark={isDark} />
+      </section>
+
+      {/* SLIDE 4: Certifications */}
+      <section
+        id="certifications"
+        style={{
+          position: 'relative',
+          minHeight: '100vh',
+          width: '100%',
+          padding: '2rem 0 0',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+        }}
+      >
+        <div className="certificate-heading">
+          <h2>Certifications<span>.</span></h2>
+          <p>Learning, building, and validating skills along the way.</p>
+        </div>
+        <CertificateCarousel />
+      </section>
+
+      {/* SLIDE 5: Projects */}
+      <section
+        id="projects"
+        style={{
+          position: 'relative',
+          minHeight: '100vh',
+          width: '100%',
+        }}
+      >
+        <FaqDrawer
+          label="PROJECT INDEX"
+          className="projects-faq-host"
+          title="Selected projects."
+          lead="Open a project file for its overview, skills, architecture, and technical focus."
+          drawer="Projects 01-06"
+          count={6}
+          open="none"
+          askNote=""
+          askLabel=""
+          finish="graphite"
+        />
+      </section>
+
+      {/* SLIDE 6: Achievements placeholder */}
+      <section
+        id="achievements"
+        className={`achievements-slide${isDark ? ' achievements-slide-dark' : ''}`}
+        aria-labelledby="achievements-title"
+      >
+        <WavyBarsBg isDark={isDark} />
+        <div className="achievements-heading" data-grid-avoid>
+          <span>ACHIEVEMENTS</span>
+          <h2 id="achievements-title">Milestones<span>.</span></h2>
+          <p>A space for awards, recognition, and memorable moments.</p>
+        </div>
       </section>
     </div>
   );

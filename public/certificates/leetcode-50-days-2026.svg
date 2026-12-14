@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <radialGradient id="bg"><stop stop-color="#403936"/><stop offset="1" stop-color="#171515"/></radialGradient>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe4a3"/><stop offset="1" stop-color="#dcae57"/></linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <path d="M390 0h420l-95 900H485z" fill="#fff" opacity=".035"/>
+  <text x="70" y="105" font-family="Arial,sans-serif" font-size="40" fill="#f5d2ad">Dear Harshit Mehta22</text>
+  <text x="1130" y="105" text-anchor="end" font-family="Arial,sans-serif" font-size="48" fill="#fff">LeetCode</text>
+  <text x="600" y="270" text-anchor="middle" font-family="Arial,sans-serif" font-size="58" fill="url(#gold)">Congratulations</text>
+  <text x="600" y="344" text-anchor="middle" font-family="Arial,sans-serif" font-size="54" fill="url(#gold)">50 Days Badge 2026!</text>
+  <g transform="translate(600 530)">
+    <path d="M0-126 112-62 112 66 0 130-112 66-112-62z" fill="#171919" stroke="#abb3b1" stroke-width="13"/>
+    <path d="M-18-90h92M-25-50h86M-20 1c-4 39 5 67 38 74" fill="none" stroke="#b7bfbd" stroke-width="17" stroke-linecap="round"/>
+    <path d="M4-30c32-42 82-40 101-4 15 31 2 82-29 102-28 18-70 10-87-19-18-31-10-62 15-79z" fill="#76c943" stroke="#171919" stroke-width="11"/>
+    <text x="-69" y="65" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#e2e5e4">DAYS</text>
+  </g>
+  <text x="600" y="790" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" fill="#f5d2ad">SOLVING PROBLEMS 50+ DAYS IN 2026</text>
+</svg>

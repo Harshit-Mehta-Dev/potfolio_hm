@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#fff"/>
+  <rect x="24" y="24" width="1152" height="852" fill="none" stroke="#a9a9a9" stroke-width="8"/>
+  <text x="78" y="115" font-family="Arial,sans-serif" font-size="30" fill="#121212">In recognition of the commitment to achieve</text>
+  <text x="78" y="157" font-family="Arial,sans-serif" font-size="30" fill="#121212">professional excellence</text>
+  <rect x="930" y="70" width="176" height="150" rx="8" fill="#f7a0bf"/>
+  <text x="954" y="112" font-family="Arial,sans-serif" font-size="17" fill="#171717">Journey to Cloud:</text>
+  <text x="954" y="140" font-family="Arial,sans-serif" font-size="17" fill="#171717">Orchestrating</text>
+  <text x="954" y="168" font-family="Arial,sans-serif" font-size="17" fill="#171717">Your Solution</text>
+  <text x="78" y="330" font-family="Arial,sans-serif" font-size="62" fill="#111">Harshit Mehta</text>
+  <text x="78" y="412" font-family="Arial,sans-serif" font-size="28" fill="#171717">Has successfully satisfied the requirements for:</text>
+  <line x1="78" y1="470" x2="1120" y2="470" stroke="#747dc0" stroke-width="2"/>
+  <text x="78" y="556" font-family="Arial,sans-serif" font-size="36" fill="#111">Journey to Cloud: Orchestrating your Solution</text>
+  <line x1="78" y1="626" x2="1120" y2="626" stroke="#747dc0" stroke-width="2"/>
+  <text x="82" y="700" font-family="Arial,sans-serif" font-size="24" fill="#222">Issued on: Aug 08, 2026</text>
+  <text x="82" y="744" font-family="Arial,sans-serif" font-size="24" fill="#222">Issued by: IBM SkillsBuild</text>
+  <text x="950" y="800" font-family="Arial,sans-serif" font-weight="700" font-size="46" fill="#4267d5">IBM</text>
+</svg>
