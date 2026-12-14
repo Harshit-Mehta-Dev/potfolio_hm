@@ -64,9 +64,9 @@ Open **http://localhost:5173/** in your browser.
 
 ## Cloudflare deployment
 
-The production site is hosted on Cloudflare Workers at:
+The production site is hosted on Cloudflare Pages at:
 
-https://harshit-mehta-cloud-portfolio.portfolio-hm.workers.dev
+https://harshit-mehta-cloud-portfolio.pages.dev
 
 Install the locked dependencies and build or deploy with:
 
@@ -77,9 +77,11 @@ npm run cf:preview
 npm run cf:deploy
 ```
 
-Cloudflare Workers Builds is connected to this repository and deploys pushes to `main`. Wrangler's `build.command` runs `npm run build` before uploading `dist/`. GitHub Actions independently runs `npm audit` and the production build on pushes and pull requests; it also deploys when `CLOUDFLARE_API_TOKEN` is configured. If that optional secret is absent, the deploy step is skipped because Cloudflare Workers Builds already handles production deployment.
+GitHub Actions runs `npm audit` and the production build on pushes and pull requests to `main`, then deploys successful pushes to the Cloudflare Pages project. Cloudflare Pages keeps production and preview deployment history in the dashboard.
 
-To enable the optional GitHub Actions deploy as well, add `CLOUDFLARE_API_TOKEN` under the repository's **Settings → Secrets and variables → Actions**. Create a Cloudflare token with Workers Editor access scoped to this Worker/account. The Worker name and public account ID are in `wrangler.jsonc`; the API token must stay in GitHub's secret store and must never be committed or pasted into chat.
+The deploy job reads `CLOUDFLARE_API_TOKEN` from the GitHub environment named `CLOUDFLARE_API_TOKEN`. Keep the token in GitHub's environment secret store; never commit or paste it into chat.
+
+The previous Workers deployment remains available at `https://harshit-mehta-cloud-portfolio.portfolio-hm.workers.dev` until it is removed from Cloudflare. Disconnect the old Worker from its Git repository under **Workers & Pages → Worker → Settings → Builds → Disconnect** to stop its duplicate Cloudflare Builds runs. This does not remove the separate Pages project.
 
 ## Repository checks
 

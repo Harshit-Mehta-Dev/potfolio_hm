@@ -3,12 +3,5 @@
   "name": "harshit-mehta-cloud-portfolio",
   "account_id": "e9f0f4ef35e91d9065c55c8d7e7c4e9e",
   "compatibility_date": "2026-12-14",
-  "workers_dev": true,
-  "build": {
-    "command": "npm run build"
-  },
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+  "pages_build_output_dir": "./dist"
 }
