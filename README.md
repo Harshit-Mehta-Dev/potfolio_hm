@@ -77,11 +77,13 @@ npm run cf:preview
 npm run cf:deploy
 ```
 
-Authenticate with Wrangler before deploying. Keep Cloudflare credentials in Wrangler's local authentication store or in your deployment provider's secret store; never commit API tokens or `.env` files.
+Manual deployments use Wrangler's local authentication store. Automated production deployments run from GitHub Actions after `npm audit` and the production build pass on pushes to `main`.
+
+Before the first automated deployment, add `CLOUDFLARE_API_TOKEN` under the repository's **Settings → Secrets and variables → Actions**. Create a Cloudflare token with Workers Editor access scoped to this Worker/account. The Worker name and public account ID are in `wrangler.jsonc`; the API token must stay in GitHub's secret store and must never be committed or pasted into chat.
 
 ## Repository checks
 
-GitHub Actions runs `npm audit` and the production build for pushes and pull requests to `main`. Dependabot checks the npm dependencies and GitHub Actions versions weekly.
+GitHub Actions runs `npm audit` and the production build for pushes and pull requests to `main`, then deploys production on pushes to `main`. Dependabot checks the npm dependencies and GitHub Actions versions weekly.
 
 ---
 
