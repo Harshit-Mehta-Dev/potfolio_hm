@@ -71,6 +71,32 @@ const achievements = [
     link: 'https://www.linkedin.com/feed/update/urn:li:activity:7400552146372476929/',
     linkLabel: 'View DevFest post and event photos',
   },
+  {
+    number: '04',
+    category: 'AWS STUDENT COMMUNITY DAY · WORKSHOP',
+    title: 'AWS Student Community Day',
+    lead: 'Joined a hands-on AWS community workshop in Jalandhar, learning from cloud practitioners and connecting with fellow developers.',
+    images: [
+      {
+        src: '/achievements/aws-student-community-day-badge.jpg',
+        alt: 'AWS Student Community Day Jalandhar 2025 attendee badge and event lanyard',
+        caption: 'AWS Student Community Day · Jalandhar 2025',
+      },
+      {
+        src: '/achievements/aws-student-community-day-workshop.jpg',
+        alt: 'Participants attending an AWS Student Community Day workshop',
+        caption: 'Workshop session',
+      },
+    ],
+    facts: [
+      ['Hands-on training', 'Participated in technical tracks focused on modern AWS cloud services.'],
+      ['Cloud insights', 'Learned from AWS Cloud Captains and industry practitioners.'],
+      ['Community', 'Connected with a community of 700+ developers and discussed DevOps and AI trends.'],
+      ['Best practices', 'Explored current approaches to cloud infrastructure and deployment.'],
+    ],
+    link: 'https://www.linkedin.com/feed/update/urn:li:activity:7395084992214753281/',
+    linkLabel: 'View AWS event post',
+  },
 ];
 
 export function AchievementsSection({ isDark }: AchievementsSectionProps) {
