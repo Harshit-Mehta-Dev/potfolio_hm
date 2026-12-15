@@ -193,9 +193,10 @@ body.dark-mode .btn-secondary {
   overflow: hidden;
   color: #304B8E;
   background:
-    radial-gradient(ellipse at 18% 20%, rgba(131, 215, 234, .72), transparent 42%),
-    radial-gradient(ellipse at 82% 78%, rgba(70, 136, 189, .48), transparent 46%),
-    linear-gradient(140deg, #F0EFE0 4%, #83D7EA 42%, #4688BD 72%, #304B8E 100%);
+    radial-gradient(ellipse at 14% 12%, rgba(240, 239, 224, .18), transparent 34%),
+    radial-gradient(ellipse at 78% 24%, rgba(131, 215, 234, .42), transparent 40%),
+    radial-gradient(ellipse at 20% 88%, rgba(48, 75, 142, .44), transparent 48%),
+    linear-gradient(140deg, #83D7EA 0%, #4688BD 48%, #304B8E 100%);
 }
 .achievements-slide-dark {
   color: #F0EFE0;
