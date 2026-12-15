@@ -41,6 +41,7 @@ const educationSteps = [
 export function EducationFeatureSteps() {
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
+  const [typedTitle, setTypedTitle] = useState('');
   const progressRef = useRef(0);
   const step = educationSteps[active];
   const EducationIcon = step.icon;
@@ -62,6 +63,42 @@ export function EducationFeatureSteps() {
     return () => window.clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    const title = 'Education.';
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches) {
+      setTypedTitle(title);
+      return;
+    }
+
+    let length = 0;
+    let deleting = false;
+    let timeout = 0;
+    const tick = () => {
+      if (!deleting) {
+        length += 1;
+        setTypedTitle(title.slice(0, length));
+        if (length === title.length) {
+          deleting = true;
+          timeout = window.setTimeout(tick, 950);
+          return;
+        }
+      } else {
+        length -= 1;
+        setTypedTitle(title.slice(0, length));
+        if (length === 0) {
+          deleting = false;
+          timeout = window.setTimeout(tick, 500);
+          return;
+        }
+      }
+      timeout = window.setTimeout(tick, deleting ? 65 : 105);
+    };
+
+    timeout = window.setTimeout(tick, 300);
+    return () => window.clearTimeout(timeout);
+  }, []);
+
   const selectStep = (index: number) => {
     progressRef.current = 0;
     setProgress(0);
@@ -77,7 +114,14 @@ export function EducationFeatureSteps() {
       <div className="education-feature-wrap">
         <header className="education-feature-heading">
           <span>07 / EDUCATION</span>
-          <h2 id="education-title">Education<span>.</span></h2>
+          <h2 id="education-title" aria-label="Education.">
+            <span className="education-title-measure" aria-hidden="true">Education<span>.</span></span>
+            <span className="education-title-typing" aria-hidden="true">
+              {typedTitle.endsWith('.') ? typedTitle.slice(0, -1) : typedTitle}
+              {typedTitle.endsWith('.') && <span>.</span>}
+              <span className="education-title-caret" />
+            </span>
+          </h2>
           <p>A record of learning, study, and growth.</p>
         </header>
 
