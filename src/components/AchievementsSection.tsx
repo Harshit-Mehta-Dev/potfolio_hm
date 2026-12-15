@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { WavyBarsBg } from './WavyBarsBg';
 
@@ -101,19 +101,29 @@ const achievements = [
 
 export function AchievementsSection({ isDark }: AchievementsSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      setRevealed(true);
-      observer.disconnect();
-    }, { threshold: 0.16 });
+    const revealTargets = section.querySelectorAll<HTMLElement>(
+      '.achievements-heading, .achievement-story',
+    );
 
-    observer.observe(section);
+    if (!('IntersectionObserver' in window)) {
+      revealTargets.forEach((target) => target.classList.add('is-revealed'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+
+    revealTargets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
   }, []);
 
@@ -121,14 +131,14 @@ export function AchievementsSection({ isDark }: AchievementsSectionProps) {
     <section
       ref={sectionRef}
       id="achievements"
-      className={`achievements-slide${isDark ? ' achievements-slide-dark' : ''}${revealed ? ' achievements-visible' : ''}`}
+      className={`achievements-slide${isDark ? ' achievements-slide-dark' : ''}`}
       aria-labelledby="achievements-title"
     >
       <div className="achievement-wave"><WavyBarsBg isDark={isDark} /></div>
       <div className="achievements-content">
         <header className="achievements-heading" data-grid-avoid>
           <span>ACHIEVEMENTS</span>
-          <h2 id="achievements-title">Milestones<span>.</span></h2>
+          <h2 id="achievements-title"><span className="milestones-glaze-text">Milestones</span><span>.</span></h2>
           <p>Research, recognition, and ideas built to make a difference.</p>
         </header>
 
