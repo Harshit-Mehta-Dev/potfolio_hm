@@ -449,13 +449,16 @@ body.dark-mode .contact-slide-inner { border-color: rgba(255,255,255,.24); backg
 .achievements-heading { margin-bottom: clamp(2rem, 4vw, 3rem); text-align: left; }
 .achievement-feature { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2rem, 6vw, 5.5rem); }
 .achievement-feature { position: relative; }
-.achievement-sticker { position: absolute; z-index: 2; top: 15%; right: -72px; display: grid; width: 60px; height: 60px; place-content: center; justify-items: center; gap: 4px; border: 1.5px solid rgba(240,239,224,.9); border-radius: 13px 15px 12px 16px; color: #17264c; background: #f0efe0; box-shadow: 0 3px 0 rgba(9,19,42,.25); transform: rotate(7deg); pointer-events: none; }
-.achievement-sticker > svg { width: 22px; height: 22px; stroke-width: 1.8; }
-.achievement-sticker > span { font: 800 7px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; }
-.achievements-slide-dark .achievement-sticker { color: #17264c; background: #83d7ea; border-color: #f0efe0; }
-.achievement-feature:nth-of-type(even) .achievement-sticker { top: auto; right: auto; bottom: 12%; left: -72px; transform: rotate(-7deg); }
-.achievement-feature:nth-of-type(3) .achievement-sticker { top: 24%; right: -72px; bottom: auto; left: auto; transform: rotate(-5deg); }
-.achievement-feature:nth-of-type(4) .achievement-sticker { top: auto; right: auto; bottom: 22%; left: -72px; transform: rotate(6deg); }
+.achievement-sticker { position: absolute; z-index: 2; top: 15%; right: -112px; display: inline-flex; min-height: 36px; align-items: center; gap: 6px; padding: .35rem .52rem; border: 2px solid #fff; border-radius: 9px 6px 10px 7px; color: #17264c; background: #f0efe0; box-shadow: 2px 4px 0 rgba(9,19,42,.38); transform: rotate(-5deg); pointer-events: none; white-space: nowrap; }
+.achievement-sticker::before { position: absolute; inset: -5px; border: 1px solid rgba(255,255,255,.82); border-radius: 12px 9px 13px 10px; content: ''; pointer-events: none; }
+.achievement-sticker > svg { width: 16px; height: 16px; stroke-width: 2.2; }
+.achievement-sticker > span { font: 800 8px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .035em; }
+.achievement-sticker--2 { top: 52%; right: auto; left: -112px; color: #132c51; background: #83d7ea; transform: rotate(4deg); }
+.achievement-sticker--3 { top: auto; right: -112px; bottom: 12%; color: #392319; background: #f2a67b; transform: rotate(-3deg); }
+.achievements-slide-dark .achievement-sticker--2 { color: #132c51; background: #83d7ea; }
+.achievement-feature:nth-of-type(even) .achievement-sticker--1 { right: auto; left: -112px; transform: rotate(5deg); }
+.achievement-feature:nth-of-type(even) .achievement-sticker--2 { right: -112px; left: auto; transform: rotate(-4deg); }
+.achievement-feature:nth-of-type(even) .achievement-sticker--3 { right: auto; left: -112px; transform: rotate(3deg); }
 .achievement-feature--text-only { grid-template-columns: minmax(0, 1fr); }
 .achievement-feature--text-only .achievement-story { max-width: 850px; }
 .achievement-feature--gallery { grid-template-columns: minmax(300px, .95fr) minmax(0, 1.05fr); }
@@ -513,7 +516,7 @@ body.dark-mode .contact-slide-inner { border-color: rgba(255,255,255,.24); backg
 .achievements-slide-dark .achievement-feature + .achievement-feature { border-color: rgba(240,239,224,.22); }
 .achievements-slide-dark .achievement-photo { background: rgba(0,0,0,.24); }
 @media (max-width: 760px) { .achievement-feature { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } .achievement-photo img { height: min(68svh, 600px); } .achievement-story { padding-bottom: .5rem; } }
-@media (max-width: 1339px) { .achievement-sticker { display: none; } }
+@media (max-width: 1380px) { .achievement-sticker { display: none; } }
 @media (max-width: 540px) { .achievements-slide { padding: 4.5rem 1rem; } .achievement-photo img { height: min(62svh, 520px); min-height: 300px; } .achievement-facts > div { grid-template-columns: 1fr; gap: .3rem; } }
 @media (prefers-reduced-motion: reduce) {
   .achievements-heading > span, .achievements-heading h2, .achievements-heading > p,
