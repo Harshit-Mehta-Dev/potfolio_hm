@@ -17,7 +17,6 @@ export function SmearCarousel({
   onOpen,
   onActiveChange,
   radius = 14,
-  aspectRatio = 1.3,
   className = '',
 }: SmearCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -98,7 +97,7 @@ export function SmearCarousel({
             key={item.src}
             type="button"
             className={`smear-carousel-card${index === active ? ' is-active' : ''}`}
-            style={{ aspectRatio, borderRadius: radius }}
+            style={{ borderRadius: radius }}
             aria-label={`Open certificate: ${item.title ?? item.alt}`}
             aria-current={index === active ? 'true' : undefined}
             onFocus={() => setCurrent(index)}
@@ -107,7 +106,7 @@ export function SmearCarousel({
             <img
               src={item.src}
               alt={item.alt}
-              loading={index === 0 ? 'eager' : 'lazy'}
+              loading={index < 3 ? 'eager' : 'lazy'}
               fetchPriority={index === 0 ? 'high' : 'auto'}
               decoding="async"
             />
