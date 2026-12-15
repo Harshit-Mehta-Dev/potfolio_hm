@@ -9,6 +9,7 @@ import { WavyBarsBg } from './components/WavyBarsBg';
 import { TechCloudSection } from './components/TechCloudSection';
 import { CertificateCarousel } from './components/CertificateCarousel';
 import { FaqDrawer } from './components/ui/faq-drawer';
+import { AchievementsSection } from './components/AchievementsSection';
 
 export default function App() {
   const aboutRef = useRef<HTMLElement | null>(null);
@@ -584,19 +585,8 @@ export default function App() {
         />
       </section>
 
-      {/* SLIDE 6: Achievements placeholder */}
-      <section
-        id="achievements"
-        className={`achievements-slide${isDark ? ' achievements-slide-dark' : ''}`}
-        aria-labelledby="achievements-title"
-      >
-        <WavyBarsBg isDark={isDark} />
-        <div className="achievements-heading" data-grid-avoid>
-          <span>ACHIEVEMENTS</span>
-          <h2 id="achievements-title">Milestones<span>.</span></h2>
-          <p>A space for awards, recognition, and memorable moments.</p>
-        </div>
-      </section>
+      {/* SLIDE 6: Achievements */}
+      <AchievementsSection isDark={isDark} />
     </div>
   );
 }
