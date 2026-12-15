@@ -1,10 +1,21 @@
-import { ArrowUpRight, Globe2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Globe2, Phone } from 'lucide-react';
 
 const contactLinks = [
   {
     label: 'GitHub',
     detail: 'Code, projects, and recent work',
     href: 'https://github.com/Harshit-Mehta-Dev',
+  },
+  {
+    label: 'LinkedIn',
+    detail: 'Connect and follow my professional updates',
+    href: 'https://www.linkedin.com/in/harshit-mehta-107425279/',
+  },
+  {
+    label: 'Call me',
+    detail: '+91 8283849710',
+    href: 'tel:+918283849710',
   },
   {
     label: 'Previous portfolio',
@@ -14,8 +25,26 @@ const contactLinks = [
 ];
 
 export function ContactSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (!('IntersectionObserver' in window)) {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry.isIntersecting);
+    }, { threshold: 0.15 });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="contact-slide" id="contact" aria-labelledby="contact-title">
+    <section ref={sectionRef} className={`contact-slide${isVisible ? ' is-visible' : ''}`} id="contact" aria-labelledby="contact-title">
       <div className="contact-slide-inner">
         <div className="contact-slide-kicker"><span>08 / CONTACT</span><span>OPEN CHANNEL</span></div>
         <div className="contact-slide-grid">
@@ -29,16 +58,15 @@ export function ContactSection() {
 
           <div className="contact-links" aria-label="Contact and portfolio links">
             {contactLinks.map((link, index) => (
-              <a className="contact-link-card" href={link.href} key={link.label} target="_blank" rel="noreferrer">
+              <a className="contact-link-card" href={link.href} key={link.label} target={link.href.startsWith('tel:') ? undefined : '_blank'} rel="noreferrer">
                 <span className="contact-link-number">0{index + 1}</span>
                 <span className="contact-link-copy">
                   <strong>{link.label}</strong>
                   <span>{link.detail}</span>
                 </span>
-                {index === 0 ? <ArrowUpRight aria-hidden="true" /> : <Globe2 aria-hidden="true" />}
+                {link.href.startsWith('tel:') ? <Phone aria-hidden="true" /> : index === contactLinks.length - 1 ? <Globe2 aria-hidden="true" /> : <ArrowUpRight aria-hidden="true" />}
               </a>
             ))}
-            <p className="contact-slide-note">Direct contact details can be added here when you’re ready to share them.</p>
           </div>
         </div>
         <div className="contact-slide-footer"><span>HARSHIT MEHTA</span><span>THANKS FOR STOPPING BY <span aria-hidden="true">↗</span></span></div>
