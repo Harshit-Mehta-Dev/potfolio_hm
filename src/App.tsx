@@ -11,6 +11,7 @@ import { CertificateCarousel } from './components/CertificateCarousel';
 import { FaqDrawer } from './components/ui/faq-drawer';
 import { AchievementsSection } from './components/AchievementsSection';
 import { EducationFeatureSteps } from './components/EducationFeatureSteps';
+import { ContactSection } from './components/ContactSection';
 
 export default function App() {
   const aboutRef = useRef<HTMLElement | null>(null);
@@ -594,6 +595,7 @@ export default function App() {
 
       {/* SLIDE 7: Education — content will be added next */}
       <EducationFeatureSteps />
+      <ContactSection />
     </div>
   );
 }
