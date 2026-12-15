@@ -183,12 +183,14 @@ body.dark-mode .btn-secondary {
 .certificate-heading h2 span { color: #FC9E42; }
 .certificate-heading p { margin-top: .8rem; color: rgba(255,255,255,.78); }
 
-.education-slide { --education-ink: #F2A67B; position: relative; display: grid; min-height: 100svh; width: 100%; place-items: center; overflow: hidden; padding: clamp(4rem, 9vw, 8rem) 1.5rem; color: #FFF7EE; background: linear-gradient(135deg, #522D60 0%, #80426E 42%, #F2A67B 76%, #FFD38B 100%); }
-.education-slide-heading { width: min(100%, 1160px); padding-bottom: 1.25rem; border-bottom: 1px solid rgba(255,247,238,.3); }
-.education-slide-heading > span { color: #FFD38B; font: 600 .72rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; }
+.education-slide { --education-ink: #522D60; position: relative; display: grid; min-height: 100svh; width: 100%; place-items: center; overflow: hidden; padding: clamp(4rem, 9vw, 8rem) 1.5rem; color: #26152F; background: linear-gradient(135deg, #522D60 0%, #80426E 42%, #F2A67B 76%, #FFD38B 100%); }
+.education-slide-heading { width: min(100%, 1160px); padding-bottom: 1.25rem; border-bottom: 1px solid rgba(38,21,47,.38); }
+.education-slide-heading > span { color: #522D60; font: 600 .72rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; }
 .education-slide-heading h2 { margin-top: 1.5rem; font: 800 clamp(3rem, 9vw, 7.5rem)/.95 Syne, sans-serif; letter-spacing: -.06em; }
 .education-slide-heading h2 span { color: var(--education-ink); }
-body.dark-mode .education-slide { background: linear-gradient(135deg, #281C37 0%, #522D60 48%, #80426E 100%); }
+body.dark-mode .education-slide { --education-ink: #FFD38B; color: #FFF7EE; background: linear-gradient(135deg, #281C37 0%, #522D60 48%, #80426E 100%); }
+body.dark-mode .education-slide-heading { border-color: rgba(255,247,238,.3); }
+body.dark-mode .education-slide-heading > span { color: #FFD38B; }
 
 .achievements-slide {
   position: relative;
