@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ArrowUpRight, AudioLines, BadgeCheck, BrainCircuit, Cloud, Code2, Cpu, Database, GitBranch, ShieldCheck, Terminal, Users, Zap } from 'lucide-react';
+import { ArrowUpRight, AudioLines, BadgeCheck, BrainCircuit, BookOpen, Cloud, Code2, Cpu, Database, GitBranch, Globe, Lock, Network, ShieldCheck, Sparkles, Terminal, Users, Zap } from 'lucide-react';
 import { WavyBarsBg } from './WavyBarsBg';
 
 interface AchievementsSectionProps {
@@ -13,6 +13,8 @@ const achievements = [
       { label: 'VOICE AI', Icon: AudioLines },
       { label: 'PROTECTED', Icon: ShieldCheck },
       { label: 'PATENT', Icon: BadgeCheck },
+      { label: 'RESEARCH', Icon: BookOpen },
+      { label: 'SECURE COMMS', Icon: Lock },
     ],
     category: 'RESEARCH & INNOVATION',
     title: 'Young Innovator Award',
@@ -34,6 +36,8 @@ const achievements = [
       { label: '36H SPRINT', Icon: Zap },
       { label: 'TEAM BUILD', Icon: Users },
       { label: 'CODE', Icon: Code2 },
+      { label: 'COMMUNITY', Icon: Network },
+      { label: 'PROTOTYPE', Icon: Cpu },
     ],
     category: 'GOOGLE DEVCREATE HACKATHON',
     title: 'Build for Future',
@@ -55,6 +59,8 @@ const achievements = [
       { label: 'GEMINI', Icon: BrainCircuit },
       { label: 'FIREBASE', Icon: Database },
       { label: 'DEVFEST', Icon: GitBranch },
+      { label: 'CLOUD RUN', Icon: Cloud },
+      { label: 'GENAI', Icon: Sparkles },
     ],
     category: 'GOOGLE DEVFEST 2025 · JALANDHAR',
     title: 'Insights & Learning',
@@ -92,6 +98,8 @@ const achievements = [
       { label: 'AWS CLOUD', Icon: Cloud },
       { label: 'CLOUD LAB', Icon: Terminal },
       { label: 'COMPUTE', Icon: Cpu },
+      { label: 'NETWORK', Icon: Globe },
+      { label: 'SECURITY', Icon: Lock },
     ],
     category: 'AWS STUDENT COMMUNITY DAY · WORKSHOP',
     title: 'AWS Student Community Day',

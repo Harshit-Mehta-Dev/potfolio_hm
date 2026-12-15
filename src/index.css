@@ -449,16 +449,20 @@ body.dark-mode .contact-slide-inner { border-color: rgba(255,255,255,.24); backg
 .achievements-heading { margin-bottom: clamp(2rem, 4vw, 3rem); text-align: left; }
 .achievement-feature { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2rem, 6vw, 5.5rem); }
 .achievement-feature { position: relative; }
-.achievement-sticker { position: absolute; z-index: 2; top: 15%; right: -112px; display: inline-flex; min-height: 36px; align-items: center; gap: 6px; padding: .35rem .52rem; border: 2px solid #fff; border-radius: 9px 6px 10px 7px; color: #17264c; background: #f0efe0; box-shadow: 2px 4px 0 rgba(9,19,42,.38); transform: rotate(-5deg); pointer-events: none; white-space: nowrap; }
+.achievement-sticker { position: absolute; z-index: 2; top: 7%; right: -112px; display: inline-flex; min-height: 36px; align-items: center; gap: 6px; padding: .35rem .52rem; border: 2px solid #fff; border-radius: 9px 6px 10px 7px; color: #17264c; background: #f0efe0; box-shadow: 2px 4px 0 rgba(9,19,42,.38); transform: rotate(-5deg); pointer-events: none; white-space: nowrap; }
 .achievement-sticker::before { position: absolute; inset: -5px; border: 1px solid rgba(255,255,255,.82); border-radius: 12px 9px 13px 10px; content: ''; pointer-events: none; }
 .achievement-sticker > svg { width: 16px; height: 16px; stroke-width: 2.2; }
 .achievement-sticker > span { font: 800 8px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .035em; }
-.achievement-sticker--2 { top: 52%; right: auto; left: -112px; color: #132c51; background: #83d7ea; transform: rotate(4deg); }
-.achievement-sticker--3 { top: auto; right: -112px; bottom: 12%; color: #392319; background: #f2a67b; transform: rotate(-3deg); }
+.achievement-sticker--2 { top: 28%; right: auto; left: -112px; color: #132c51; background: #83d7ea; transform: rotate(4deg); }
+.achievement-sticker--3 { top: 49%; right: -112px; bottom: auto; color: #392319; background: #f2a67b; transform: rotate(-3deg); }
+.achievement-sticker--4 { top: 70%; right: auto; left: -112px; color: #fff; background: #304b8e; transform: rotate(3deg); }
+.achievement-sticker--5 { top: auto; right: -112px; bottom: 5%; color: #392319; background: #f2a67b; transform: rotate(-4deg); }
 .achievements-slide-dark .achievement-sticker--2 { color: #132c51; background: #83d7ea; }
 .achievement-feature:nth-of-type(even) .achievement-sticker--1 { right: auto; left: -112px; transform: rotate(5deg); }
 .achievement-feature:nth-of-type(even) .achievement-sticker--2 { right: -112px; left: auto; transform: rotate(-4deg); }
 .achievement-feature:nth-of-type(even) .achievement-sticker--3 { right: auto; left: -112px; transform: rotate(3deg); }
+.achievement-feature:nth-of-type(even) .achievement-sticker--4 { right: -112px; left: auto; transform: rotate(-3deg); }
+.achievement-feature:nth-of-type(even) .achievement-sticker--5 { right: auto; left: -112px; transform: rotate(4deg); }
 .achievement-feature--text-only { grid-template-columns: minmax(0, 1fr); }
 .achievement-feature--text-only .achievement-story { max-width: 850px; }
 .achievement-feature--gallery { grid-template-columns: minmax(300px, .95fr) minmax(0, 1.05fr); }
