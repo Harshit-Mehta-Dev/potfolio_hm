@@ -234,6 +234,8 @@ body.dark-mode .education-slide-heading > span { color: #FFD38B; }
 .achievements-slide-dark .achievements-heading h2 { color: #F0EFE0; }
 .achievements-content { position: relative; z-index: 1; width: min(100%, 1160px); margin-inline: auto; }
 .achievement-wave { position: absolute; inset: 0; opacity: .16; pointer-events: none; }
+.achievements-slide > .achievement-wave { z-index: 0; }
+.achievements-slide > .achievements-content { z-index: 1; }
 .achievements-heading { margin-bottom: clamp(2rem, 4vw, 3rem); text-align: left; }
 .achievement-feature { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2rem, 6vw, 5.5rem); }
 .achievement-feature--text-only { grid-template-columns: minmax(0, 1fr); }

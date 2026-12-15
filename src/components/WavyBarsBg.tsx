@@ -2,7 +2,7 @@ interface WavyBarsBgProps {
   isDark?: boolean;
 }
 
-const BAR_COUNT = 15;
+const BAR_COUNT = 31;
 
 export function WavyBarsBg({ isDark = false }: WavyBarsBgProps) {
   return (
@@ -20,10 +20,10 @@ export function WavyBarsBg({ isDark = false }: WavyBarsBgProps) {
       }}
     >
       {Array.from({ length: BAR_COUNT }).map((_, i) => {
-        // Symmetric V-wave base height + staggered wavy bounce
-        const centerDist = Math.abs(i - Math.floor(BAR_COUNT / 2));
-        const baseHeight = 28 + centerDist * 7.5; // 28% at center -> ~80% at edges
-        const delay = i * 0.14;
+        // A subtle full-width wave with staggered bar motion.
+        const wave = Math.sin((i / (BAR_COUNT - 1)) * Math.PI * 2);
+        const baseHeight = 48 + wave * 13;
+        const delay = i * 0.07;
 
         return (
           <div
@@ -33,8 +33,8 @@ export function WavyBarsBg({ isDark = false }: WavyBarsBgProps) {
               height: `${baseHeight}%`,
               width: '100%',
               background: isDark
-                ? 'linear-gradient(to top, rgba(236, 95, 74, 0.52) 0%, rgba(252, 158, 66, 0.18) 45%, transparent 100%)'
-                : 'linear-gradient(to top, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.22) 48%, transparent 100%)',
+                ? 'linear-gradient(to top, rgba(131, 215, 234, 0.2) 0%, rgba(131, 215, 234, 0.06) 48%, transparent 100%)'
+                : 'linear-gradient(to top, rgba(227, 239, 251, 0.16) 0%, rgba(227, 239, 251, 0.04) 48%, transparent 100%)',
               transformOrigin: 'bottom center',
               animationDelay: `${delay}s`,
             }}
