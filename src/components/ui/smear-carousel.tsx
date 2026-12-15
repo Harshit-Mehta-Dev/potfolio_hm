@@ -68,6 +68,7 @@ export function loadPhoto(gl: GL, src: string, onReady: () => void): Photo {
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
   const photo: Photo = { tex, w: 1, h: 1, ready: false, img: new Image() };
   photo.img.crossOrigin = "anonymous";
+  photo.img.loading = "lazy";
   photo.img.decoding = "async";
   // Decoded off the main thread first, so the upload doesn't stall a frame.
   photo.img.onload = async () => {
@@ -303,7 +304,20 @@ export function SmearCarousel({ items, onOpen, onActiveChange, smear = 0.35, fla
   const [active, setActive] = useState(0);
   const [plain, setPlain] = useState(false);
   const [restored, setRestored] = useState(0);
+  const [nearViewport, setNearViewport] = useState(false);
   const settings = useRef({ smear, flare, depth, spacing, radius });
+  useEffect(() => {
+    const host = box.current;
+    if (!host) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNearViewport(true);
+      observer.disconnect();
+    }, { rootMargin: '300px' });
+    observer.observe(host);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     settings.current = { smear, flare, depth, spacing, radius };
     wakeRef.current?.();
@@ -312,7 +326,7 @@ export function SmearCarousel({ items, onOpen, onActiveChange, smear = 0.35, fla
   useEffect(() => {
     const el = canvas.current;
     const host = box.current;
-    if (!el || !host || !items.length) return;
+    if (!nearViewport || !el || !host || !items.length) return;
     const gl = getGL(el);
     if (!gl || prefersReducedMotion()) {
       setPlain(true);
@@ -394,7 +408,9 @@ export function SmearCarousel({ items, onOpen, onActiveChange, smear = 0.35, fla
     };
 
     const resize = () => {
-      fitCanvas(el);
+      // Certificate previews do not need a full 2x backing store; keeping the canvas smaller
+      // reduces GPU fill and texture work on high-DPI phones and laptops.
+      fitCanvas(el, 1.5);
       view = { w: el.clientWidth, h: el.clientHeight, dpr: el.width / Math.max(1, el.clientWidth) };
       wake();
     };
@@ -565,7 +581,7 @@ export function SmearCarousel({ items, onOpen, onActiveChange, smear = 0.35, fla
       gl.deleteVertexArray(vao);
       gl.deleteProgram(program.program);
     };
-  }, [items, restored]);
+  }, [items, restored, nearViewport]);
 
   // Moves on by itself every `autoplay` seconds, paused while hovered or focused.
   const [paused, setPaused] = useState(false);

@@ -516,7 +516,10 @@ export function StickerBomb({
     };
 
     const tick = (now: number) => {
-      if (!onScreen || (reduced && now > quiet)) {
+      // Keep the interaction animation alive only briefly after activity. Without reduced motion
+      // the spring still settles visually, so continuing to update every sticker at 60fps while
+      // the hero is idle just burns CPU and battery.
+      if (!onScreen || now > quiet) {
         running = false;
         return;
       }

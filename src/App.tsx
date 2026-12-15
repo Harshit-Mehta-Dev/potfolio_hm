@@ -511,6 +511,9 @@ export default function App() {
             <img
               src="/harshit-photo.jpg"
               alt="Harshit Mehta"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               style={{
                 width: '100%',
                 height: '100%',
