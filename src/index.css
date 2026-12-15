@@ -225,6 +225,9 @@ body.dark-mode .btn-secondary {
 .achievement-wave { position: absolute; inset: 0; opacity: .16; pointer-events: none; }
 .achievements-heading { margin-bottom: clamp(2rem, 4vw, 3rem); text-align: left; }
 .achievement-feature { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2rem, 6vw, 5.5rem); }
+.achievement-feature + .achievement-feature { margin-top: clamp(3.5rem, 7vw, 6rem); padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid rgba(48,75,142,.28); }
+.achievement-feature:nth-of-type(even) .achievement-photo { order: 2; }
+.achievement-feature:nth-of-type(even) .achievement-story { transition-delay: .24s; }
 .achievement-photo { position: relative; min-width: 0; margin: 0; overflow: hidden; background: rgba(18, 28, 56, .12); }
 .achievement-photo img { display: block; width: 100%; height: min(68svh, 650px); min-height: 360px; object-fit: contain; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
 .achievement-photo:hover img { transform: scale(1.025); }
@@ -243,6 +246,7 @@ body.dark-mode .btn-secondary {
 .achievement-link:hover { gap: .8rem; }
 .achievements-slide-dark .achievement-kicker, .achievements-slide-dark .achievement-facts dt, .achievements-slide-dark .achievement-link { color: #83D7EA; }
 .achievements-slide-dark .achievement-kicker, .achievements-slide-dark .achievement-facts > div { border-color: rgba(240,239,224,.22); }
+.achievements-slide-dark .achievement-feature + .achievement-feature { border-color: rgba(240,239,224,.22); }
 .achievements-slide-dark .achievement-photo { background: rgba(0,0,0,.24); }
 @media (max-width: 760px) { .achievement-feature { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } .achievement-photo img { height: min(68svh, 600px); } .achievement-story { padding-bottom: .5rem; } }
 @media (max-width: 540px) { .achievements-slide { padding: 4.5rem 1rem; } .achievement-photo img { height: min(62svh, 520px); min-height: 300px; } .achievement-facts > div { grid-template-columns: 1fr; gap: .3rem; } }

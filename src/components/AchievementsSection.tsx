@@ -6,6 +6,41 @@ interface AchievementsSectionProps {
   isDark: boolean;
 }
 
+const achievements = [
+  {
+    number: '01',
+    category: 'RESEARCH & INNOVATION',
+    title: 'Young Innovator Award',
+    lead: 'Recognized by LPU for research and development work focused on safer digital communication.',
+    image: '/achievements/lpu-young-innovator-award.jpg',
+    imageAlt: 'Young Innovator award trophy at a Lovely Professional University event',
+    caption: 'Lovely Professional University · School of Computer Science & Engineering',
+    facts: [
+      ['Patent research', 'AI-powered real-time detection of voice-call phishing attacks.'],
+      ['Problem addressed', 'Detecting and blocking social-engineering voice attacks to help reduce cyber fraud.'],
+      ['Focus', 'Turning applied research into practical protection for everyday communication.'],
+    ],
+    link: 'https://ai-voice-phishing-detect-7fuma8s.gamma.site/',
+    linkLabel: 'View research overview',
+  },
+  {
+    number: '02',
+    category: 'GOOGLE DEVCREATE HACKATHON',
+    title: 'Build for Future',
+    lead: 'With Team Chaos Crew, developed a community-focused prototype for the Education & E-learning track during a 36-hour sprint.',
+    image: '/achievements/google-devcreate-hackathon-certificate.jpg',
+    imageAlt: 'Certificate of participation awarded to Harshit Mehta for the Google DevCreate Hackathon Build for Future',
+    caption: 'Certificate of Participation · Google Developer Groups Jalandhar',
+    facts: [
+      ['Track', 'Education & E-learning, with a focus on community impact and user-centered design.'],
+      ['Sprint', 'Built a functional prototype from scratch in 36 hours.'],
+      ['Collaboration', 'Refined the product and architecture with teammates and mentors.'],
+    ],
+    link: 'https://www.linkedin.com/feed/update/urn:li:activity:7187037395844829185/',
+    linkLabel: 'View LinkedIn post',
+  },
+];
+
 export function AchievementsSection({ isDark }: AchievementsSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [revealed, setRevealed] = useState(false);
@@ -39,49 +74,30 @@ export function AchievementsSection({ isDark }: AchievementsSectionProps) {
           <p>Research, recognition, and ideas built to make a difference.</p>
         </header>
 
-        <article className="achievement-feature">
-          <figure className="achievement-photo">
-            <img
-              src="/achievements/lpu-young-innovator-award.jpg"
-              alt="Young Innovator award trophy at a Lovely Professional University event"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Lovely Professional University · School of Computer Science &amp; Engineering</figcaption>
-          </figure>
-
-          <div className="achievement-story">
-            <p className="achievement-kicker">RESEARCH &amp; INNOVATION <span>01</span></p>
-            <h3>Young Innovator Award</h3>
-            <p className="achievement-lead">
-              Recognized by LPU for research and development work focused on safer digital communication.
-            </p>
-
-            <dl className="achievement-facts">
-              <div>
-                <dt>Patent research</dt>
-                <dd>AI-powered real-time detection of voice-call phishing attacks.</dd>
-              </div>
-              <div>
-                <dt>Problem addressed</dt>
-                <dd>Detecting and blocking social-engineering voice attacks to help reduce cyber fraud.</dd>
-              </div>
-              <div>
-                <dt>Focus</dt>
-                <dd>Turning applied research into practical protection for everyday communication.</dd>
-              </div>
-            </dl>
-
-            <a
-              className="achievement-link"
-              href="https://ai-voice-phishing-detect-7fuma8s.gamma.site/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View research overview <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-          </div>
-        </article>
+        {achievements.map((achievement) => (
+          <article className="achievement-feature" key={achievement.number}>
+            <figure className="achievement-photo">
+              <img src={achievement.image} alt={achievement.imageAlt} loading="lazy" decoding="async" />
+              <figcaption>{achievement.caption}</figcaption>
+            </figure>
+            <div className="achievement-story">
+              <p className="achievement-kicker">{achievement.category}<span>{achievement.number}</span></p>
+              <h3>{achievement.title}</h3>
+              <p className="achievement-lead">{achievement.lead}</p>
+              <dl className="achievement-facts">
+                {achievement.facts.map(([label, description]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{description}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a className="achievement-link" href={achievement.link} target="_blank" rel="noreferrer">
+                {achievement.linkLabel} <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
