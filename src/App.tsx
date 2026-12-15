@@ -387,6 +387,7 @@ export default function App() {
         >
           <span>© {new Date().getFullYear()} Harshit Mehta · Cloud Computing</span>
           <a
+            className="hero-scroll-link"
             href="#about"
             onClick={playDrawerSound}
             style={{
