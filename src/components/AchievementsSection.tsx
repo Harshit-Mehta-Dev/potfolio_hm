@@ -55,6 +55,11 @@ const achievements = [
         alt: 'DevFest Jalandhar 2025 auditorium and stage',
         caption: 'Event venue',
       },
+      {
+        src: '/achievements/devfest-jalandhar-tshirt.jpg',
+        alt: 'DevFest Jalandhar 2025 event T-shirt with Google Developer Groups branding',
+        caption: 'DevFest Jalandhar T-shirt',
+      },
     ],
     facts: [
       ['Gemini & GenAI', 'Explored Gemini 3 and building and scaling generative AI applications with Google Cloud Run.'],
