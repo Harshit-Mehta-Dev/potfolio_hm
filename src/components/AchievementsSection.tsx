@@ -39,6 +39,21 @@ const achievements = [
     link: 'https://www.linkedin.com/feed/update/urn:li:activity:7187037395844829185/',
     linkLabel: 'View LinkedIn post',
   },
+  {
+    number: '03',
+    category: 'GOOGLE DEVFEST 2025 · JALANDHAR',
+    title: 'Insights & Learning',
+    lead: 'Explored current approaches to building safer, more capable AI applications across Google’s developer ecosystem.',
+    facts: [
+      ['Gemini & GenAI', 'Explored Gemini 3 and building and scaling generative AI applications with Google Cloud Run.'],
+      ['AI for operations', 'Studied ChatYourOps and Grafana AI Agents for monitoring and operational workflows.'],
+      ['Intelligent apps', 'Analyzed agentic application patterns with Firebase AI and Flutter.'],
+      ['Safety', 'Focused on safety layers and best practices for modern AI systems.'],
+      ['Agent frameworks', 'Gained practical knowledge of building AI agents with PydanticAI and Gemini.'],
+    ],
+    link: 'https://www.linkedin.com/feed/update/urn:li:activity:7400552146372476929/',
+    linkLabel: 'View DevFest post and event photos',
+  },
 ];
 
 export function AchievementsSection({ isDark }: AchievementsSectionProps) {
@@ -75,11 +90,13 @@ export function AchievementsSection({ isDark }: AchievementsSectionProps) {
         </header>
 
         {achievements.map((achievement) => (
-          <article className="achievement-feature" key={achievement.number}>
-            <figure className="achievement-photo">
-              <img src={achievement.image} alt={achievement.imageAlt} loading="lazy" decoding="async" />
-              <figcaption>{achievement.caption}</figcaption>
-            </figure>
+          <article className={`achievement-feature${achievement.image ? '' : ' achievement-feature--text-only'}`} key={achievement.number}>
+            {achievement.image && (
+              <figure className="achievement-photo">
+                <img src={achievement.image} alt={achievement.imageAlt} loading="lazy" decoding="async" />
+                <figcaption>{achievement.caption}</figcaption>
+              </figure>
+            )}
             <div className="achievement-story">
               <p className="achievement-kicker">{achievement.category}<span>{achievement.number}</span></p>
               <h3>{achievement.title}</h3>

@@ -225,6 +225,8 @@ body.dark-mode .btn-secondary {
 .achievement-wave { position: absolute; inset: 0; opacity: .16; pointer-events: none; }
 .achievements-heading { margin-bottom: clamp(2rem, 4vw, 3rem); text-align: left; }
 .achievement-feature { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2rem, 6vw, 5.5rem); }
+.achievement-feature--text-only { grid-template-columns: minmax(0, 1fr); }
+.achievement-feature--text-only .achievement-story { max-width: 850px; }
 .achievement-feature + .achievement-feature { margin-top: clamp(3.5rem, 7vw, 6rem); padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid rgba(48,75,142,.28); }
 .achievement-feature:nth-of-type(even) .achievement-photo { order: 2; }
 .achievement-feature:nth-of-type(even) .achievement-story { transition-delay: .24s; }
