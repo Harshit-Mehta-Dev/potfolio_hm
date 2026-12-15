@@ -172,6 +172,9 @@ export function AchievementsSection({ isDark }: AchievementsSectionProps) {
           <article className={`achievement-feature${achievement.images ? ' achievement-feature--gallery' : achievement.image ? '' : ' achievement-feature--text-only'}`} key={achievement.number}>
             {achievement.stickers.map(({ label, Icon }, stickerIndex) => (
               <span className={`achievement-sticker achievement-sticker--${stickerIndex + 1}`} key={label} aria-hidden="true">
+                <svg className="achievement-sticker-outline" aria-hidden="true">
+                  <rect className="scroll-pill-dash" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="12" ry="12" fill="none" stroke="rgba(255,255,255,.92)" strokeWidth="1.5" strokeDasharray="6 5" />
+                </svg>
                 <Icon />
                 <span>{label}</span>
               </span>

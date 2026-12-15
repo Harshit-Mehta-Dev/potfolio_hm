@@ -329,6 +329,8 @@ body.dark-mode .contact-slide-inner { border-color: rgba(255,255,255,.24); backg
 .string-tie-bottomline { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,.2); color: #a8abb2; font: 700 .67rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; }
 .string-tie-bottomline a { display: inline-flex; align-items: center; gap: .4rem; color: #f0c579; text-decoration: none; }
 .string-tie-bottomline a svg { width: 1rem; height: 1rem; }
+.string-tie-bottomline .string-tie-back-top { position: relative; padding: .5rem .9rem; border-radius: 999px; }
+.string-tie-bottomline .string-tie-back-top-outline { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 /* The envelope and its tie continue the contact slide without exposing the warm page gradient. */
 .contact-slide { grid-template-rows: max-content max-content max-content; }
 .string-tie-envelope { height: calc(var(--paper-height) + 480px); }
@@ -451,6 +453,7 @@ body.dark-mode .contact-slide-inner { border-color: rgba(255,255,255,.24); backg
 .achievement-feature { position: relative; }
 .achievement-sticker { position: absolute; z-index: 2; top: 7%; right: -112px; display: inline-flex; min-height: 36px; align-items: center; gap: 6px; padding: .35rem .52rem; border: 2px solid #fff; border-radius: 9px 6px 10px 7px; color: #17264c; background: #f0efe0; box-shadow: 2px 4px 0 rgba(9,19,42,.38); transform: rotate(-5deg); pointer-events: none; white-space: nowrap; }
 .achievement-sticker::before { position: absolute; inset: -5px; border: 1px solid rgba(255,255,255,.82); border-radius: 12px 9px 13px 10px; content: ''; pointer-events: none; }
+.achievement-sticker-outline { position: absolute; inset: -5px; width: calc(100% + 10px); height: calc(100% + 10px); overflow: visible; pointer-events: none; }
 .achievement-sticker > svg { width: 16px; height: 16px; stroke-width: 2.2; }
 .achievement-sticker > span { font: 800 8px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .035em; }
 .achievement-sticker--2 { top: 28%; right: auto; left: -112px; color: #132c51; background: #83d7ea; transform: rotate(4deg); }

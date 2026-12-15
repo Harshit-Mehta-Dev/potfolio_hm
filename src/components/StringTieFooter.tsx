@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Github, Mail, Phone } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Github, Mail, Phone } from 'lucide-react';
 
 const footerLinks = [
   { label: 'Email', value: 'harshitmehta1012@gmail.com', href: 'mailto:harshitmehta1012@gmail.com', Icon: Mail },
@@ -119,7 +119,19 @@ export function StringTieFooter() {
             </div>
             <div className="string-tie-bottomline">
               <span>HARSHIT MEHTA · CLOUD &amp; SOFTWARE</span>
-              <a href="/documents/Harshit-Mehta-CV.pdf" download>Download CV <ArrowUpRight aria-hidden="true" /></a>
+              <a
+                className="string-tie-back-top"
+                href="#home"
+                onClick={(event) => {
+                  event.preventDefault();
+                  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+                }}
+              >
+                Back to top <ArrowUp aria-hidden="true" />
+                <svg className="string-tie-back-top-outline" aria-hidden="true">
+                  <rect className="scroll-pill-dash" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="20" ry="20" fill="none" stroke="#f0c579" strokeWidth="1.5" strokeDasharray="6 5" />
+                </svg>
+              </a>
             </div>
           </div>
         </div>
