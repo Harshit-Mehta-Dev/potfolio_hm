@@ -25,7 +25,7 @@ export function StringTieFooter() {
 
   return (
     <>
-      <div className="string-tie-intro" aria-label="Portfolio closing note">
+      <div className="string-tie-intro relative w-full" aria-label="Portfolio closing note">
         <div className="string-tie-intro-inner">
           <p className="string-tie-meta">PORTFOLIO · 2026 · SELECTED WORK</p>
           <h2>That’s the whole story — the brief, the work, and what we shipped.</h2>
@@ -34,8 +34,8 @@ export function StringTieFooter() {
         </div>
       </div>
 
-      <footer ref={footerRef} className={`string-tie-footer${isInView ? ' is-in-view' : ''}${isOpen ? ' is-open' : ''}`}>
-        <div className="string-tie-envelope" aria-label="Animated contact envelope">
+      <footer ref={footerRef} className={`string-tie-footer relative w-full${isInView ? ' is-in-view' : ''}${isOpen ? ' is-open' : ''}`}>
+        <div className="string-tie-envelope relative w-full overflow-hidden" aria-label="Animated contact envelope">
           <div className="string-tie-paper">
             <p className="string-tie-paper-kicker">A NOTE TO CLOSE</p>
             <h2>Thank You <em>for stopping by.</em></h2>
@@ -71,7 +71,10 @@ export function StringTieFooter() {
             </div>
             <div className="string-tie-signoff">
               <p>Warm regards,</p>
-              <span aria-label="Harshit Mehta signature">Harshit Mehta</span>
+              <svg className="string-tie-signature" viewBox="0 0 540 145" role="img" aria-label="Harshit Mehta, handwritten sign-off">
+                <text className="string-tie-signature-ink" x="14" y="102">Harshit Mehta</text>
+                <path className="string-tie-signature-flourish" pathLength="1" d="M28 119 C160 137 325 129 493 109" />
+              </svg>
             </div>
             <div className="string-tie-bottomline">
               <span>HARSHIT MEHTA · CLOUD &amp; SOFTWARE</span>

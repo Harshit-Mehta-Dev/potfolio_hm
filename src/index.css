@@ -1,3 +1,6 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
 :root {
   --c-crimson: #E35252;
   --c-ember: #EC5F4A;
@@ -272,7 +275,7 @@ body.dark-mode .contact-slide { background: linear-gradient(125deg, #421A21 0%, 
 body.dark-mode .contact-slide-inner { border-color: rgba(255,255,255,.24); background: rgba(12,10,14,.72); }
 @media (max-width: 760px) { .contact-slide { min-height: auto; padding: 3rem 1rem; } .contact-slide-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 3rem; } .contact-slide-footer { font-size: .58rem; letter-spacing: .1em; } }
 @media (prefers-reduced-motion: reduce) { .contact-slide::before { animation: none; } .contact-slide-inner, .contact-slide-kicker, .contact-slide-intro, .contact-link-card, .contact-slide-footer { opacity: 1; transform: none; transition: none; } }
-.contact-slide { row-gap: clamp(3rem, 8vw, 7rem); }
+.contact-slide { row-gap: 0; }
 .contact-slide-inner { align-self: center; }
 .contact-links .contact-link-card:nth-child(6) { transition-delay: .88s; }
 .string-tie-intro { position: relative; left: 50%; width: 100vw; margin-left: -50vw; padding: clamp(5rem, 12vw, 10rem) max(1.25rem, calc((100vw - 1060px) / 2)) clamp(3rem, 7vw, 6rem); overflow: hidden; color: #F7F5F0; background: #0b0c0e; }
@@ -283,17 +286,18 @@ body.dark-mode .contact-slide-inner { border-color: rgba(255,255,255,.24); backg
 .string-tie-prompt { max-width: 680px; margin: 2rem 0 0; color: #a9adb5; font-size: clamp(1rem, 1.5vw, 1.3rem); line-height: 1.7; }
 .string-tie-rule { height: 1px; margin-top: clamp(3rem, 8vw, 6rem); background: rgba(255,255,255,.18); }
 .string-tie-footer { position: relative; left: 50%; width: 100vw; margin-left: -50vw; overflow: hidden; color: #f6f6f4; background: #0d1014; }
-.string-tie-envelope { position: relative; z-index: 1; min-height: 82svh; padding-bottom: 0; background: #0d1014; perspective: 1000px; }
-.string-tie-paper { position: relative; z-index: 2; display: flex; min-height: 76svh; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 1.5rem 8rem; overflow: hidden; border-radius: 0 0 clamp(4rem, 10vw, 10rem) clamp(4rem, 10vw, 10rem); color: #111317; background: #f8f8f5; text-align: center; transform-origin: 50% 100%; transition: transform 850ms cubic-bezier(.2,.75,.25,1), border-radius 850ms ease; }
-.string-tie-footer.is-open .string-tie-paper { transform: translateY(-1.25rem) rotateX(4deg); border-radius: 0 0 clamp(2rem, 6vw, 5rem) clamp(2rem, 6vw, 5rem); }
+.string-tie-envelope { --paper-height: clamp(560px, 76svh, 900px); position: relative; z-index: 1; height: calc(var(--paper-height) + 130px); background: #0d1014; perspective: 1000px; }
+.string-tie-paper { position: relative; z-index: 2; display: flex; width: 100%; height: var(--paper-height); flex-direction: column; align-items: center; justify-content: center; padding: 3rem 1.5rem 5rem; overflow: hidden; border-radius: 0 0 clamp(4rem, 10vw, 10rem) clamp(4rem, 10vw, 10rem); color: #111317; background: #f8f8f5; text-align: center; transform: perspective(1200px) rotateX(0); transform-origin: 50% 100%; transition: transform 900ms cubic-bezier(.2,.75,.25,1), border-radius 850ms ease; }
+.string-tie-footer.is-in-view:not(.is-open) .string-tie-paper { animation: envelopeSeal 1.25s 120ms cubic-bezier(.2,.75,.25,1) both; }
+.string-tie-footer.is-open .string-tie-paper { transform: perspective(1200px) rotateX(7deg) translateY(-.75rem); border-radius: 0 0 clamp(2rem, 6vw, 5rem) clamp(2rem, 6vw, 5rem); }
 .string-tie-paper-kicker { margin: 0 0 1rem; color: #667080; }
-.string-tie-paper h2 { margin: 0; font: 400 clamp(3.2rem, 10vw, 9.5rem)/.95 Georgia, 'Times New Roman', serif; letter-spacing: -.065em; }
+.string-tie-paper h2 { max-width: min(90vw, 1300px); margin: 0; font: 400 clamp(3.2rem, 8vw, 8rem)/.98 Georgia, 'Times New Roman', serif; letter-spacing: -.055em; text-wrap: balance; }
 .string-tie-paper h2 em { font-weight: 400; }
 .string-tie-tapes { display: grid; gap: .15rem; justify-items: center; margin-top: clamp(1.75rem, 4vw, 3rem); font: 400 clamp(1.4rem, 3.3vw, 3rem)/1.18 Georgia, 'Times New Roman', serif; }
 .string-tie-tapes span { display: inline-block; padding: .12em .42em .18em; color: #fff; background: #111317; transform: rotate(-1deg); }
 .string-tie-tapes span:first-child { background: #2878d3; transform: rotate(.8deg); }
-.string-tie-paper-note { max-width: 44ch; margin: 1.5rem 0 0; color: #5e626a; font-size: clamp(.95rem, 1.5vw, 1.15rem); line-height: 1.6; }
-.string-tie-cord { position: absolute; z-index: 4; top: calc(76svh - 130px); left: 50%; width: min(360px, 74vw); height: 260px; overflow: visible; transform: translateX(-50%); pointer-events: none; }
+.string-tie-paper-note { max-width: 44ch; margin: 1.25rem 0 0; color: #5e626a; font-size: clamp(.95rem, 1.5vw, 1.15rem); line-height: 1.6; }
+.string-tie-cord { position: absolute; z-index: 4; top: calc(var(--paper-height) - 130px); left: 50%; width: min(360px, 74vw); height: 260px; overflow: visible; transform: translateX(-50%); pointer-events: none; }
 .string-tie-cord-shadow, .string-tie-cord-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .string-tie-cord-shadow { stroke: rgba(10,20,52,.38); stroke-width: 9; }
 .string-tie-cord-line { stroke: #285fdb; stroke-width: 4.5; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 2px 1px rgba(15,22,55,.32)); }
@@ -301,8 +305,8 @@ body.dark-mode .contact-slide-inner { border-color: rgba(255,255,255,.24); backg
 .string-tie-eyelet { fill: #2878d3; stroke: #9bb9f3; stroke-width: 3; filter: drop-shadow(0 7px 8px rgba(0,0,0,.28)); }
 .string-tie-eyelet-inner { fill: #15213f; stroke: #7187bd; stroke-width: 5; }
 .string-tie-control { position: absolute; z-index: 5; left: 50%; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; transform: translateX(-50%); }
-.string-tie-control-top { top: calc(76svh - 124px); }
-.string-tie-control-bottom { top: calc(76svh + 68px); }
+.string-tie-control-top { top: calc(var(--paper-height) - 124px); }
+.string-tie-control-bottom { top: calc(var(--paper-height) + 68px); }
 .string-tie-control:focus-visible { outline: 3px solid #f5a53d; outline-offset: 4px; }
 .string-tie-footer.is-open .string-tie-cord-line { stroke-dashoffset: 1; animation: stringTieUntie .55s ease forwards; }
 .string-tie-footer.is-open .string-tie-cord-shadow { opacity: .16; }
@@ -316,20 +320,25 @@ body.dark-mode .contact-slide-inner { border-color: rgba(255,255,255,.24); backg
 .string-tie-contact-list a:hover strong { color: #fff; text-decoration: underline; text-underline-offset: .25em; }
 .string-tie-signoff { align-self: center; justify-self: end; }
 .string-tie-signoff p { margin: 0 0 .4rem; font: 400 clamp(1.7rem, 3vw, 2.7rem) Georgia, 'Times New Roman', serif; }
-.string-tie-signoff span { display: block; color: #dfe3ec; font: italic clamp(2.4rem, 5vw, 4.3rem)/1.1 'Segoe Script', 'Brush Script MT', cursive; transform: rotate(-5deg); }
+.string-tie-signature { display: block; width: min(100%, 560px); height: auto; margin-top: .35rem; overflow: visible; }
+.string-tie-signature-ink { fill: #e2e5ec; font: italic 88px/1 'Segoe Script', 'Brush Script MT', cursive; letter-spacing: -5px; clip-path: inset(0 100% 0 0); }
+.string-tie-signature-flourish { fill: none; stroke: #e2e5ec; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.string-tie-footer.is-in-view .string-tie-signature-ink { animation: signatureWrite 2.2s 1.2s cubic-bezier(.35,.05,.2,1) both; }
+.string-tie-footer.is-in-view .string-tie-signature-flourish { animation: stringTieDraw .7s 3.2s ease forwards; }
 .string-tie-bottomline { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,.2); color: #a8abb2; font: 700 .67rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; }
 .string-tie-bottomline a { display: inline-flex; align-items: center; gap: .4rem; color: #f0c579; text-decoration: none; }
 .string-tie-bottomline a svg { width: 1rem; height: 1rem; }
+@keyframes envelopeSeal { 0% { transform: perspective(1200px) rotateX(9deg) translateY(1.25rem); } 70% { transform: perspective(1200px) rotateX(-1.5deg) translateY(-.2rem); } 100% { transform: perspective(1200px) rotateX(0) translateY(0); } }
+@keyframes signatureWrite { to { clip-path: inset(0 0 0 0); } }
 @keyframes stringTieDraw { to { stroke-dashoffset: 0; } }
 @keyframes stringTieUntie { to { stroke-dashoffset: 1; opacity: .15; } }
 @media (max-width: 760px) {
   .string-tie-intro { padding-top: 5rem; }
   .string-tie-intro h2 { font-size: clamp(2.7rem, 12vw, 5rem); }
-  .string-tie-envelope { min-height: 76svh; }
-  .string-tie-paper { min-height: 68svh; padding-bottom: 7rem; }
-  .string-tie-cord { top: calc(68svh - 130px); width: min(300px, 76vw); }
-  .string-tie-control-top { top: calc(68svh - 124px); }
-  .string-tie-control-bottom { top: calc(68svh + 68px); }
+  .string-tie-envelope { --paper-height: clamp(560px, 76svh, 760px); }
+  .string-tie-paper { padding: 2rem 1rem 4rem; }
+  .string-tie-paper h2 { font-size: clamp(3.1rem, 12vw, 5.4rem); }
+  .string-tie-cord { width: min(300px, 76vw); }
   .string-tie-details { padding-top: 7rem; }
   .string-tie-details-inner { grid-template-columns: 1fr; gap: 3rem; }
   .string-tie-signoff { justify-self: start; }
