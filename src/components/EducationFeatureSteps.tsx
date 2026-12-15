@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BookOpen, Laptop, School } from 'lucide-react';
+import { GridPulse } from './GridPulse';
 
 const educationSteps = [
   {
@@ -124,6 +125,14 @@ export function EducationFeatureSteps() {
             aria-labelledby={`education-tab-${active}`}
           >
             <div className={`education-image-placeholder education-art education-art--${step.art}`}>
+              <GridPulse
+                className="education-art-pulse"
+                cell={22}
+                reach={2.4}
+                ambient={1}
+                maxLit={100}
+                avoid=".education-art-index, .education-art-symbol > span, .education-art-copy"
+              />
               <div className="education-art-index">ACADEMIC PATH <span>{step.step}</span></div>
               <div className="education-art-symbol" data-code={step.step}>
                 <div className="education-art-icon"><EducationIcon aria-hidden="true" /></div>
