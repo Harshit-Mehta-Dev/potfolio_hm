@@ -183,14 +183,12 @@ body.dark-mode .btn-secondary {
 .certificate-heading h2 span { color: #FC9E42; }
 .certificate-heading p { margin-top: .8rem; color: rgba(255,255,255,.78); }
 
-.education-slide { --education-ink: #F2A67B; position: relative; isolation: isolate; display: grid; min-height: 100svh; width: 100%; place-items: center; overflow: hidden; padding: clamp(4rem, 9vw, 8rem) 1.5rem; color: #FFF7EE; background: radial-gradient(ellipse at 14% 18%, rgba(255,211,139,.24), transparent 34%), radial-gradient(ellipse at 86% 78%, rgba(242,166,123,.2), transparent 38%), linear-gradient(132deg, #522D60 0%, #80426E 42%, #522D60 72%, #362044 100%); }
-.education-slide::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(110deg, transparent 12%, rgba(255,211,139,.14) 48%, transparent 82%); content: ''; pointer-events: none; }
+.education-slide { --education-ink: #F2A67B; position: relative; display: grid; min-height: 100svh; width: 100%; place-items: center; overflow: hidden; padding: clamp(4rem, 9vw, 8rem) 1.5rem; color: #FFF7EE; background: linear-gradient(135deg, #522D60 0%, #80426E 42%, #F2A67B 76%, #FFD38B 100%); }
 .education-slide-heading { width: min(100%, 1160px); padding-bottom: 1.25rem; border-bottom: 1px solid rgba(255,247,238,.3); }
 .education-slide-heading > span { color: #FFD38B; font: 600 .72rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; }
 .education-slide-heading h2 { margin-top: 1.5rem; font: 800 clamp(3rem, 9vw, 7.5rem)/.95 Syne, sans-serif; letter-spacing: -.06em; }
 .education-slide-heading h2 span { color: var(--education-ink); }
-body.dark-mode .education-slide { background: radial-gradient(ellipse at 15% 18%, rgba(128,66,110,.25), transparent 35%), radial-gradient(ellipse at 82% 80%, rgba(82,45,96,.3), transparent 42%), linear-gradient(132deg, #24172D 0%, #3A2345 44%, #281C37 100%); }
-body.dark-mode .education-slide::before { background: linear-gradient(110deg, transparent 12%, rgba(242,166,123,.1) 48%, transparent 82%); }
+body.dark-mode .education-slide { background: linear-gradient(135deg, #281C37 0%, #522D60 48%, #80426E 100%); }
 
 .achievements-slide {
   position: relative;
