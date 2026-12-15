@@ -200,12 +200,16 @@ body.dark-mode .btn-secondary {
 .education-step-copy { display: grid; flex: 1; gap: .25rem; min-width: 0; }
 .education-step-copy strong { font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.25; font-weight: 650; }
 .education-step-copy > span:not(.education-step-progress) { max-width: 42ch; color: inherit; font-size: clamp(.95rem, 1.4vw, 1.15rem); line-height: 1.55; }
+.education-step-copy > .education-step-meta { opacity: .78; font-size: .86rem; }
+.education-step-copy > .education-step-result { font-size: .9rem; font-weight: 700; }
 .education-step-progress { display: block; height: 2px; margin-top: .7rem; overflow: hidden; background: rgba(38,21,47,.18); }
 .education-step-progress > span { display: block; height: 100%; background: #FFF; transition: width .12s linear; }
 .education-visual { position: relative; min-width: 0; height: clamp(280px, 34vw, 430px); overflow: hidden; background: rgba(38,21,47,.24); animation: educationVisualIn .55s cubic-bezier(.2,.8,.2,1) both; }
 .education-image-placeholder { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .7rem; color: rgba(255,247,238,.66); background: linear-gradient(145deg, rgba(38,21,47,.2), rgba(38,21,47,.52)); }
 .education-image-placeholder svg { width: clamp(3rem, 6vw, 5rem); height: clamp(3rem, 6vw, 5rem); stroke-width: 1; }
 .education-image-placeholder span { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+.education-image-placeholder strong { color: #FFF; font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.education-image-placeholder p { max-width: 38ch; margin: 0; color: rgba(255,247,238,.88); font-size: .9rem; line-height: 1.5; text-align: center; }
 .education-visual-caption { position: absolute; inset: auto 0 0; display: grid; gap: .25rem; padding: 3.5rem 1.25rem 1rem; color: #FFF; background: linear-gradient(transparent, rgba(20,13,27,.78)); }
 .education-visual-caption span { font: 600 .68rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; }
 .education-visual-caption strong { font-size: 1.1rem; font-weight: 600; }

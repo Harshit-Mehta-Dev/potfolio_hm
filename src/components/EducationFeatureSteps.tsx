@@ -2,9 +2,30 @@ import { useEffect, useRef, useState } from 'react';
 import { GraduationCap } from 'lucide-react';
 
 const educationSteps = [
-  { step: '01', title: 'Education entry one', content: 'Institution, qualification, and study dates will appear here.' },
-  { step: '02', title: 'Education entry two', content: 'Add another school, college, or learning program when ready.' },
-  { step: '03', title: 'Education entry three', content: 'Additional education details can be added to this timeline.' },
+  {
+    step: '01',
+    title: 'Lovely Professional University',
+    content: 'Bachelor of Technology · Computer Science and Engineering, specialization in Cloud Computing',
+    location: 'Phagwara',
+    dates: 'Aug 2023 – Present',
+    result: 'CGPA: 6.5+',
+  },
+  {
+    step: '02',
+    title: 'Lyallpur Khalsa College',
+    content: 'Intermediate',
+    location: 'Jalandhar, Punjab',
+    dates: 'Mar 2023',
+    result: 'Percentage: 70%',
+  },
+  {
+    step: '03',
+    title: 'Dayanand Model School',
+    content: 'Matriculation',
+    location: 'Jalandhar, Punjab',
+    dates: 'Mar 2022',
+    result: 'Percentage: 65%',
+  },
 ];
 
 export function EducationFeatureSteps() {
@@ -77,6 +98,8 @@ export function EducationFeatureSteps() {
                 <span className="education-step-copy">
                   <strong>{item.title}</strong>
                   <span>{item.content}</span>
+                  <span className="education-step-meta">{item.location} · {item.dates}</span>
+                  <span className="education-step-result">{item.result}</span>
                   <span className="education-step-progress" aria-hidden="true"><span style={{ width: index === active ? `${progress}%` : index < active ? '100%' : '0%' }} /></span>
                 </span>
               </button>
@@ -90,9 +113,11 @@ export function EducationFeatureSteps() {
             role="tabpanel"
             aria-labelledby={`education-tab-${active}`}
           >
-            <div className="education-image-placeholder" aria-label="Education image placeholder">
+            <div className="education-image-placeholder">
               <GraduationCap aria-hidden="true" />
-              <span>Education image</span>
+              <span className="education-visual-meta">{step.location} · {step.dates}</span>
+              <strong>{step.result}</strong>
+              <p>{step.content}</p>
             </div>
             <div className="education-visual-caption">
               <span>{step.step} / {String(educationSteps.length).padStart(2, '0')}</span>
