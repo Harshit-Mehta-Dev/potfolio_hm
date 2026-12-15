@@ -149,6 +149,9 @@ export function AnimatedLogo({ isDark, onToggle }: AnimatedLogoProps) {
       <img
         src="/hm-avatar.jpg"
         alt="Harshit Mehta"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
         style={{
           width: '44px',
           height: '44px',

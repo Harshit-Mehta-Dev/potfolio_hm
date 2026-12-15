@@ -62,14 +62,14 @@ export function planeVertices(columns = 1, rows = columns) {
 }
 
 /** A photo as a texture: black until it loads, then calls `onReady`. */
-export function loadPhoto(gl: GL, src: string, onReady: () => void): Photo {
+export function loadPhoto(gl: GL, src: string, onReady: () => void, onError?: () => void): Photo {
   const tex = gl.createTexture()!;
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
   const photo: Photo = { tex, w: 1, h: 1, ready: false, img: new Image() };
   photo.img.crossOrigin = "anonymous";
-  photo.img.loading = "lazy";
   photo.img.decoding = "async";
+  photo.img.onerror = () => onError?.();
   // Decoded off the main thread first, so the upload doesn't stall a frame.
   photo.img.onload = async () => {
     await photo.img.decode().catch(() => {});
@@ -91,6 +91,7 @@ export function loadPhoto(gl: GL, src: string, onReady: () => void): Photo {
 export function disposePhoto(gl: GL, photo: Photo) {
   // A photo still loading must not upload into a texture that's gone.
   photo.img.onload = null;
+  photo.img.onerror = null;
   gl.deleteTexture(photo.tex);
 }
 
@@ -363,7 +364,7 @@ export function SmearCarousel({ items, onOpen, onActiveChange, smear = 0.35, fla
       wake();
     };
     const photos: Photo[] = items.map((it) => {
-      const photo = loadPhoto(gl, it.src, () => warm(photo));
+      const photo = loadPhoto(gl, it.src, () => warm(photo), () => setPlain(true));
       return photo;
     });
 
