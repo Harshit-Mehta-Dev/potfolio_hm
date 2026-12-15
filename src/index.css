@@ -331,12 +331,12 @@ body.dark-mode .contact-slide-inner { border-color: rgba(255,255,255,.24); backg
 .string-tie-bottomline a svg { width: 1rem; height: 1rem; }
 /* The envelope and its tie continue the contact slide without exposing the warm page gradient. */
 .contact-slide { grid-template-rows: max-content max-content max-content; }
-.string-tie-envelope { height: calc(var(--paper-height) + 410px); }
+.string-tie-envelope { height: calc(var(--paper-height) + 480px); }
 .string-tie-paper {
   background-color: #f8f8f5;
   background-image: repeating-linear-gradient(0deg, rgba(44, 38, 30, .018) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(44, 38, 30, .012) 0 1px, transparent 1px 6px);
 }
-.string-tie-fasteners { position: absolute; z-index: 4; top: calc(var(--paper-height) - 100px); left: 50%; width: min(360px, 88vw); aspect-ratio: 280 / 380; transform: translateX(-50%); }
+.string-tie-fasteners { position: absolute; z-index: 4; top: calc(var(--paper-height) - 2px); left: 50%; width: min(360px, 88vw); aspect-ratio: 280 / 380; transform: translateX(-50%); }
 .string-tie-cord { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: none; }
 .string-tie-cord-shadow { stroke: rgba(8, 16, 38, .55); stroke-width: 11; }
 .string-tie-cord-line { stroke: #2059cf; stroke-width: 5; }
@@ -448,6 +448,14 @@ body.dark-mode .contact-slide-inner { border-color: rgba(255,255,255,.24); backg
 .achievements-slide > .achievements-content { z-index: 1; }
 .achievements-heading { margin-bottom: clamp(2rem, 4vw, 3rem); text-align: left; }
 .achievement-feature { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2rem, 6vw, 5.5rem); }
+.achievement-feature { position: relative; }
+.achievement-sticker { position: absolute; z-index: 2; top: 15%; right: -72px; display: grid; width: 60px; height: 60px; place-content: center; justify-items: center; gap: 4px; border: 1.5px solid rgba(240,239,224,.9); border-radius: 13px 15px 12px 16px; color: #17264c; background: #f0efe0; box-shadow: 0 3px 0 rgba(9,19,42,.25); transform: rotate(7deg); pointer-events: none; }
+.achievement-sticker > svg { width: 22px; height: 22px; stroke-width: 1.8; }
+.achievement-sticker > span { font: 800 7px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; }
+.achievements-slide-dark .achievement-sticker { color: #17264c; background: #83d7ea; border-color: #f0efe0; }
+.achievement-feature:nth-of-type(even) .achievement-sticker { top: auto; right: auto; bottom: 12%; left: -72px; transform: rotate(-7deg); }
+.achievement-feature:nth-of-type(3) .achievement-sticker { top: 24%; right: -72px; bottom: auto; left: auto; transform: rotate(-5deg); }
+.achievement-feature:nth-of-type(4) .achievement-sticker { top: auto; right: auto; bottom: 22%; left: -72px; transform: rotate(6deg); }
 .achievement-feature--text-only { grid-template-columns: minmax(0, 1fr); }
 .achievement-feature--text-only .achievement-story { max-width: 850px; }
 .achievement-feature--gallery { grid-template-columns: minmax(300px, .95fr) minmax(0, 1.05fr); }
@@ -505,6 +513,7 @@ body.dark-mode .contact-slide-inner { border-color: rgba(255,255,255,.24); backg
 .achievements-slide-dark .achievement-feature + .achievement-feature { border-color: rgba(240,239,224,.22); }
 .achievements-slide-dark .achievement-photo { background: rgba(0,0,0,.24); }
 @media (max-width: 760px) { .achievement-feature { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } .achievement-photo img { height: min(68svh, 600px); } .achievement-story { padding-bottom: .5rem; } }
+@media (max-width: 1339px) { .achievement-sticker { display: none; } }
 @media (max-width: 540px) { .achievements-slide { padding: 4.5rem 1rem; } .achievement-photo img { height: min(62svh, 520px); min-height: 300px; } .achievement-facts > div { grid-template-columns: 1fr; gap: .3rem; } }
 @media (prefers-reduced-motion: reduce) {
   .achievements-heading > span, .achievements-heading h2, .achievements-heading > p,

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Cloud, Cpu, Server, ShieldCheck } from 'lucide-react';
 import { WavyBarsBg } from './WavyBarsBg';
 
 interface AchievementsSectionProps {
@@ -9,6 +9,7 @@ interface AchievementsSectionProps {
 const achievements = [
   {
     number: '01',
+    sticker: { label: 'CLOUD', Icon: Cloud },
     category: 'RESEARCH & INNOVATION',
     title: 'Young Innovator Award',
     lead: 'Recognized by LPU for research and development work focused on safer digital communication.',
@@ -25,6 +26,7 @@ const achievements = [
   },
   {
     number: '02',
+    sticker: { label: 'BUILD', Icon: Cpu },
     category: 'GOOGLE DEVCREATE HACKATHON',
     title: 'Build for Future',
     lead: 'With Team Chaos Crew, developed a community-focused prototype for the Education & E-learning track during a 36-hour sprint.',
@@ -41,6 +43,7 @@ const achievements = [
   },
   {
     number: '03',
+    sticker: { label: 'AI SYSTEMS', Icon: Server },
     category: 'GOOGLE DEVFEST 2025 · JALANDHAR',
     title: 'Insights & Learning',
     lead: 'Explored current approaches to building safer, more capable AI applications across Google’s developer ecosystem.',
@@ -73,6 +76,7 @@ const achievements = [
   },
   {
     number: '04',
+    sticker: { label: 'SECURITY', Icon: ShieldCheck },
     category: 'AWS STUDENT COMMUNITY DAY · WORKSHOP',
     title: 'AWS Student Community Day',
     lead: 'Joined a hands-on AWS community workshop in Jalandhar, learning from cloud practitioners and connecting with fellow developers.',
@@ -142,6 +146,10 @@ export function AchievementsSection({ isDark }: AchievementsSectionProps) {
 
         {achievements.map((achievement) => (
           <article className={`achievement-feature${achievement.images ? ' achievement-feature--gallery' : achievement.image ? '' : ' achievement-feature--text-only'}`} key={achievement.number}>
+            <span className="achievement-sticker" aria-hidden="true">
+              <achievement.sticker.Icon />
+              <span>{achievement.sticker.label}</span>
+            </span>
             {achievement.images ? (
               <div className="achievement-gallery">
                 {achievement.images.map((image) => (
