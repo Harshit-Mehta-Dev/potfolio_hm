@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { GraduationCap } from 'lucide-react';
+import { BookOpen, Laptop, School } from 'lucide-react';
 
 const educationSteps = [
   {
@@ -9,6 +9,9 @@ const educationSteps = [
     location: 'Phagwara',
     dates: 'Aug 2023 – Present',
     result: 'CGPA: 6.5+',
+    art: 'university',
+    artLabel: 'CLOUD COMPUTING',
+    icon: Laptop,
   },
   {
     step: '02',
@@ -17,6 +20,9 @@ const educationSteps = [
     location: 'Jalandhar, Punjab',
     dates: 'Mar 2023',
     result: 'Percentage: 70%',
+    art: 'college',
+    artLabel: 'SENIOR SECONDARY',
+    icon: BookOpen,
   },
   {
     step: '03',
@@ -25,6 +31,9 @@ const educationSteps = [
     location: 'Jalandhar, Punjab',
     dates: 'Mar 2022',
     result: 'Percentage: 65%',
+    art: 'school',
+    artLabel: 'FOUNDATION STUDIES',
+    icon: School,
   },
 ];
 
@@ -33,6 +42,7 @@ export function EducationFeatureSteps() {
   const [progress, setProgress] = useState(0);
   const progressRef = useRef(0);
   const step = educationSteps[active];
+  const EducationIcon = step.icon;
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -113,11 +123,17 @@ export function EducationFeatureSteps() {
             role="tabpanel"
             aria-labelledby={`education-tab-${active}`}
           >
-            <div className="education-image-placeholder">
-              <GraduationCap aria-hidden="true" />
+            <div className={`education-image-placeholder education-art education-art--${step.art}`}>
+              <div className="education-art-index">ACADEMIC PATH <span>{step.step}</span></div>
+              <div className="education-art-symbol" data-code={step.step}>
+                <div className="education-art-icon"><EducationIcon aria-hidden="true" /></div>
+                <span>{step.artLabel}</span>
+              </div>
+              <div className="education-art-copy">
               <span className="education-visual-meta">{step.location} · {step.dates}</span>
-              <strong>{step.result}</strong>
-              <p>{step.content}</p>
+                <strong>{step.result}</strong>
+                <p>{step.content}</p>
+              </div>
             </div>
             <div className="education-visual-caption">
               <span>{step.step} / {String(educationSteps.length).padStart(2, '0')}</span>
