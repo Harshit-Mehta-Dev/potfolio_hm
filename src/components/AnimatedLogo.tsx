@@ -147,7 +147,7 @@ export function AnimatedLogo({ isDark, onToggle }: AnimatedLogoProps) {
 
       {/* Portrait Avatar */}
       <img
-        src="/hm-avatar.jpg"
+        src="/hm-avatar.jpg?v=ed89ea8"
         alt="Harshit Mehta"
         loading="eager"
         fetchPriority="high"

@@ -371,7 +371,7 @@ export function CertificateCarousel() {
 
   return (
     <>
-      <SmearCarousel items={certificates} onOpen={setOpenedIndex} onActiveChange={() => playCertificateSlideSound()} smear={0.35} flare={0.4} depth={0.18} spacing={1.1} radius={14} aspectRatio={1.3} className="certificate-smear" />
+      <SmearCarousel items={certificates} onOpen={setOpenedIndex} onActiveChange={() => playCertificateSlideSound()} radius={14} aspectRatio={1.3} className="certificate-smear" />
       {opened && (
         <div className="certificate-lightbox" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setOpenedIndex(null); }}>
           <div className="certificate-dialog" role="dialog" aria-modal="true" aria-labelledby="certificate-dialog-title">
@@ -403,7 +403,7 @@ export function CertificateCarousel() {
             <div key={`preview-${openedIndex}`} className="certificate-dialog-preview">
               {opened.pdfUrl
                 ? <iframe src={opened.pdfUrl} title={`${opened.title} certificate`} />
-                : <img src={opened.src} alt={opened.alt} />}
+                : <img src={opened.src} alt={opened.alt} loading="eager" decoding="async" />}
             </div>
             <button type="button" className="certificate-dialog-nav certificate-dialog-prev" onClick={() => changeOpenedCertificate((openedIndex! - 1 + certificates.length) % certificates.length)} aria-label="Previous certificate"><ArrowLeft size={19} /></button>
             <button type="button" className="certificate-dialog-nav certificate-dialog-next" onClick={() => changeOpenedCertificate((openedIndex! + 1) % certificates.length)} aria-label="Next certificate"><ArrowRight size={19} /></button>
