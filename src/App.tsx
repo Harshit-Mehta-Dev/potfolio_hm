@@ -590,6 +590,14 @@ export default function App() {
 
       {/* SLIDE 6: Achievements */}
       <AchievementsSection isDark={isDark} />
+
+      {/* SLIDE 7: Education — content will be added next */}
+      <section id="education" className="education-slide" aria-labelledby="education-title">
+        <div className="education-slide-heading">
+          <span>07 / EDUCATION</span>
+          <h2 id="education-title">Education<span>.</span></h2>
+        </div>
+      </section>
     </div>
   );
 }

@@ -183,6 +183,13 @@ body.dark-mode .btn-secondary {
 .certificate-heading h2 span { color: #FC9E42; }
 .certificate-heading p { margin-top: .8rem; color: rgba(255,255,255,.78); }
 
+.education-slide { position: relative; display: grid; min-height: 100svh; width: 100%; place-items: center; padding: clamp(4rem, 9vw, 8rem) 1.5rem; }
+.education-slide-heading { width: min(100%, 1160px); padding-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,.28); }
+.education-slide-heading > span { color: rgba(255,255,255,.68); font: 600 .72rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; }
+.education-slide-heading h2 { margin-top: 1.5rem; font: 800 clamp(3rem, 9vw, 7.5rem)/.95 Syne, sans-serif; letter-spacing: -.06em; }
+.education-slide-heading h2 span { color: #FC9E42; }
+body:not(.dark-mode) .education-slide-heading { border-color: rgba(255,255,255,.4); }
+
 .achievements-slide {
   position: relative;
   min-height: 100vh;
