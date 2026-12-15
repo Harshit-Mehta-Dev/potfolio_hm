@@ -493,11 +493,12 @@ export function StickerBomb({
       },
       { rootMargin: '100px' }
     );
+    const scrollTarget = el.closest('.page-scroll') ?? window;
     watch.observe(el);
     el.addEventListener('pointermove', wake, { passive: true });
     el.addEventListener('pointerdown', wake, { passive: true });
     el.addEventListener('wheel', wake, { passive: true });
-    addEventListener('scroll', wake, { passive: true });
+    scrollTarget.addEventListener('scroll', wake, { passive: true });
     addEventListener('resize', wake);
 
     const fold = (s: Stuck, S: number) => {
@@ -637,7 +638,7 @@ export function StickerBomb({
       el.removeEventListener('pointermove', wake);
       el.removeEventListener('pointerdown', wake);
       el.removeEventListener('wheel', wake);
-      removeEventListener('scroll', wake);
+      scrollTarget.removeEventListener('scroll', wake);
       removeEventListener('resize', wake);
       io.disconnect();
       el.removeEventListener('pointermove', onMove);

@@ -15,6 +15,7 @@ import { ContactSection } from './components/ContactSection';
 
 export default function App() {
   const aboutRef = useRef<HTMLElement | null>(null);
+  const pageScrollRef = useRef<HTMLDivElement | null>(null);
   const headerRunnerRef = useRef<SVGPathElement | null>(null);
   const [aboutProgress, setAboutProgress] = useState(0);
   const [aboutVisible, setAboutVisible] = useState(false);
@@ -55,6 +56,8 @@ export default function App() {
 
   useEffect(() => {
     const sectionIds = ['home', 'about', 'skills', 'certifications', 'projects', 'achievements', 'education', 'contact'];
+    const scroller = pageScrollRef.current;
+    if (!scroller) return;
     const sections = sectionIds.map((id) => document.getElementById(id)).filter((section): section is HTMLElement => Boolean(section));
     const observer = new IntersectionObserver((entries) => {
       const current = entries
@@ -62,16 +65,18 @@ export default function App() {
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       const id = current?.target.id;
       if (id) setActiveSection(id);
-    }, { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.1, 0.25, 0.5] });
+    }, { root: scroller, rootMargin: '-18% 0px -55% 0px', threshold: [0, 0.1, 0.25, 0.5] });
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    const updateHeader = () => setHeaderScrolled(window.scrollY > 24);
+    const scroller = pageScrollRef.current;
+    if (!scroller) return;
+    const updateHeader = () => setHeaderScrolled(scroller.scrollTop > 24);
     updateHeader();
-    window.addEventListener('scroll', updateHeader, { passive: true });
-    return () => window.removeEventListener('scroll', updateHeader);
+    scroller.addEventListener('scroll', updateHeader, { passive: true });
+    return () => scroller.removeEventListener('scroll', updateHeader);
   }, []);
 
   useEffect(() => {
@@ -101,9 +106,10 @@ export default function App() {
 
     const updateScroll = () => {
       const el = aboutRef.current;
-      if (!el) return;
+      const scroller = pageScrollRef.current;
+      if (!el || !scroller) return;
       const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
+      const vh = scroller.clientHeight;
       // 0 when #about is below viewport, 0.5 when #about is centered (rect.top === 0), 1 when scrolled past
       const normalized = 0.5 - rect.top / (vh * 1.7);
       setAboutProgress(Math.min(Math.max(normalized, 0), 1));
@@ -115,22 +121,24 @@ export default function App() {
     };
 
     updateScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    const scroller = pageScrollRef.current;
+    scroller?.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
+      scroller?.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
   }, []);
 
   useEffect(() => {
     const section = aboutRef.current;
-    if (!section) return;
+    const scroller = pageScrollRef.current;
+    if (!section || !scroller) return;
     const observer = new IntersectionObserver(([entry]) => {
       setAboutVisible(entry.isIntersecting && entry.intersectionRatio >= 0.2);
-    }, { threshold: [0, 0.2, 0.45] });
+    }, { root: scroller, threshold: [0, 0.2, 0.45] });
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
@@ -143,7 +151,7 @@ export default function App() {
   const photoY = (1 - bell) * 28; // 28px -> 0px -> 28px
 
   return (
-    <div>
+    <div className="portfolio-shell">
         <div className={`site-header-shell${headerScrolled ? ' is-scrolled' : ''}`}>
           <header
             className="site-nav-header"
@@ -267,7 +275,7 @@ export default function App() {
             </nav>
           </header>
         </div>
-        <div className="site-header-spacer" aria-hidden="true" />
+      <main className="page-scroll" ref={pageScrollRef}>
       {/* SLIDE 1: Clean Landing Hero with Tech StickerBomb */}
       <StickerBomb id="home" initial={10} limit={22} size={0.82}>
 
@@ -616,6 +624,7 @@ export default function App() {
       {/* SLIDE 7: Education — content will be added next */}
       <EducationFeatureSteps />
       <ContactSection />
+      </main>
     </div>
   );
 }

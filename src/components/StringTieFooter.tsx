@@ -124,7 +124,10 @@ export function StringTieFooter() {
                 href="#home"
                 onClick={(event) => {
                   event.preventDefault();
-                  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+                  const scrollArea = document.querySelector<HTMLElement>('.page-scroll');
+                  if (scrollArea) {
+                    scrollArea.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+                  }
                 }}
               >
                 Back to top <ArrowUp aria-hidden="true" />
