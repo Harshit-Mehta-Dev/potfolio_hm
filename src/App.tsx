@@ -235,6 +235,7 @@ export default function App() {
               ].map((item) => (
                 <a
                   key={item.label}
+                  className="section-nav-link"
                   href={item.href}
                   style={{
                     color: 'rgba(255, 255, 255, 0.9)',
@@ -244,6 +245,9 @@ export default function App() {
                     whiteSpace: 'nowrap',
                   }}
                 >
+                  <svg className="section-nav-outline" aria-hidden="true">
+                    <rect className="scroll-pill-dash" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="18" ry="18" fill="none" stroke="rgba(255,255,255,.78)" strokeWidth="1.4" strokeDasharray="6 5" />
+                  </svg>
                   {item.label}
                 </a>
               ))}

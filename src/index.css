@@ -117,6 +117,11 @@ body.dark-mode .btn-secondary {
 .scroll-pill-dash {
   animation: dashLoop 1.6s linear infinite;
 }
+.section-nav-link { position: relative; display: inline-flex; align-items: center; min-height: 2.25rem; padding: .45rem .68rem; border-radius: 999px; transition: background-color .2s ease, color .2s ease; }
+.section-nav-link:hover { background: rgba(255,255,255,.08); color: #fff !important; }
+.section-nav-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.section-nav-outline { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .scroll-pill-dash { animation: none; } }
 
 @keyframes wavyBounce {
   0%, 100% {
@@ -453,7 +458,6 @@ body.dark-mode .contact-slide-inner { border-color: rgba(255,255,255,.24); backg
 .achievement-feature { position: relative; }
 .achievement-sticker { position: absolute; z-index: 2; top: 7%; right: -112px; display: inline-flex; min-height: 36px; align-items: center; gap: 6px; padding: .35rem .52rem; border: 2px solid #fff; border-radius: 9px 6px 10px 7px; color: #17264c; background: #f0efe0; box-shadow: 2px 4px 0 rgba(9,19,42,.38); transform: rotate(-5deg); pointer-events: none; white-space: nowrap; }
 .achievement-sticker::before { position: absolute; inset: -5px; border: 1px solid rgba(255,255,255,.82); border-radius: 12px 9px 13px 10px; content: ''; pointer-events: none; }
-.achievement-sticker-outline { position: absolute; inset: -5px; width: calc(100% + 10px); height: calc(100% + 10px); overflow: visible; pointer-events: none; }
 .achievement-sticker > svg { width: 16px; height: 16px; stroke-width: 2.2; }
 .achievement-sticker > span { font: 800 8px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .035em; }
 .achievement-sticker--2 { top: 28%; right: auto; left: -112px; color: #132c51; background: #83d7ea; transform: rotate(4deg); }
