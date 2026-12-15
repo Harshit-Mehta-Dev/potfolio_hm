@@ -200,10 +200,10 @@ body.dark-mode .education-slide-heading > span { color: #FFD38B; }
   overflow: hidden;
   color: #304B8E;
   background:
-    radial-gradient(ellipse at 14% 12%, rgba(240, 239, 224, .18), transparent 34%),
-    radial-gradient(ellipse at 78% 24%, rgba(131, 215, 234, .42), transparent 40%),
-    radial-gradient(ellipse at 20% 88%, rgba(48, 75, 142, .44), transparent 48%),
-    linear-gradient(140deg, #83D7EA 0%, #4688BD 48%, #304B8E 100%);
+    radial-gradient(ellipse at 14% 12%, rgba(240, 239, 224, .08), transparent 34%),
+    radial-gradient(ellipse at 78% 24%, rgba(131, 215, 234, .12), transparent 40%),
+    radial-gradient(ellipse at 20% 88%, rgba(24, 38, 77, .36), transparent 48%),
+    linear-gradient(140deg, #4688BD 0%, #3B6EA9 48%, #304B8E 100%);
 }
 .achievements-slide-dark {
   color: #F0EFE0;
