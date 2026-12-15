@@ -19,6 +19,7 @@ export default function App() {
   const [aboutProgress, setAboutProgress] = useState(0);
   const [aboutVisible, setAboutVisible] = useState(false);
   const [isDark, setIsDark] = useState(() => localStorage.getItem('hm-theme') === 'dark');
+  const [activeSection, setActiveSection] = useState('home');
 
   const playDrawerSound = () => {
     try {
@@ -50,6 +51,20 @@ export default function App() {
     document.body.classList.toggle('dark-mode', isDark);
     localStorage.setItem('hm-theme', isDark ? 'dark' : 'light');
   }, [isDark]);
+
+  useEffect(() => {
+    const sectionIds = ['home', 'about', 'skills', 'certifications', 'projects', 'achievements', 'education', 'contact'];
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter((section): section is HTMLElement => Boolean(section));
+    const observer = new IntersectionObserver((entries) => {
+      const current = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      const id = current?.target.id;
+      if (id) setActiveSection(id);
+    }, { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.1, 0.25, 0.5] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     anime
@@ -235,8 +250,9 @@ export default function App() {
               ].map((item) => (
                 <a
                   key={item.label}
-                  className="section-nav-link"
+                  className={`section-nav-link${activeSection === item.href.slice(1) ? ' is-active' : ''}`}
                   href={item.href}
+                  onClick={() => setActiveSection(item.href.slice(1))}
                   style={{
                     color: 'rgba(255, 255, 255, 0.9)',
                     textDecoration: 'none',
