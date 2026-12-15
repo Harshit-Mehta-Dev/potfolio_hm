@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Globe2, Phone } from 'lucide-react';
+import { ArrowUpRight, Globe2, Mail, Phone } from 'lucide-react';
 
 const contactLinks = [
   {
@@ -11,6 +11,11 @@ const contactLinks = [
     label: 'LinkedIn',
     detail: 'Connect and follow my professional updates',
     href: 'https://www.linkedin.com/in/harshit-mehta-107425279/',
+  },
+  {
+    label: 'Email',
+    detail: 'harshitmehta1012@gmail.com',
+    href: 'mailto:harshitmehta1012@gmail.com',
   },
   {
     label: 'Call me',
@@ -58,13 +63,13 @@ export function ContactSection() {
 
           <div className="contact-links" aria-label="Contact and portfolio links">
             {contactLinks.map((link, index) => (
-              <a className="contact-link-card" href={link.href} key={link.label} target={link.href.startsWith('tel:') ? undefined : '_blank'} rel="noreferrer">
+              <a className="contact-link-card" href={link.href} key={link.label} target={link.href.startsWith('https:') ? '_blank' : undefined} rel="noreferrer">
                 <span className="contact-link-number">0{index + 1}</span>
                 <span className="contact-link-copy">
                   <strong>{link.label}</strong>
                   <span>{link.detail}</span>
                 </span>
-                {link.href.startsWith('tel:') ? <Phone aria-hidden="true" /> : index === contactLinks.length - 1 ? <Globe2 aria-hidden="true" /> : <ArrowUpRight aria-hidden="true" />}
+                {link.href.startsWith('mailto:') ? <Mail aria-hidden="true" /> : link.href.startsWith('tel:') ? <Phone aria-hidden="true" /> : index === contactLinks.length - 1 ? <Globe2 aria-hidden="true" /> : <ArrowUpRight aria-hidden="true" />}
               </a>
             ))}
           </div>

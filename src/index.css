@@ -248,7 +248,8 @@ body.dark-mode .education-step-progress { background: rgba(255,255,255,.16); }
 .contact-slide.is-visible .contact-link-card:nth-child(2) { transition-delay: .4s; }
 .contact-slide.is-visible .contact-link-card:nth-child(3) { transition-delay: .52s; }
 .contact-slide.is-visible .contact-link-card:nth-child(4) { transition-delay: .64s; }
-.contact-slide.is-visible .contact-slide-footer { opacity: 1; transform: none; transition-delay: .68s; }
+.contact-slide.is-visible .contact-link-card:nth-child(5) { transition-delay: .76s; }
+.contact-slide.is-visible .contact-slide-footer { opacity: 1; transform: none; transition-delay: .84s; }
 .contact-slide-kicker, .contact-slide-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: rgba(255,255,255,.78); font: 700 .68rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; }
 .contact-slide-kicker { padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,.28); }
 .contact-slide-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2rem, 7vw, 6rem); padding-block: clamp(3rem, 8vw, 6.5rem); }
