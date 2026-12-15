@@ -190,12 +190,16 @@ export function StickerBomb({
     const hand = ghost.current!;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const all: Stuck[] = [];
+    const cpuFace = stickers ? -1 : stickerNames.indexOf('cpu');
 
     let deck: number[] = [];
     let last = -1;
     const draw = () => {
       if (!deck.length) {
-        deck = faces.map((_, i) => i).sort(() => Math.random() - 0.5);
+        deck = faces
+          .map((_, i) => i)
+          .filter((i) => i !== cpuFace)
+          .sort(() => Math.random() - 0.5);
         if (deck[deck.length - 1] === last && deck.length > 1) deck.unshift(deck.pop()!);
       }
       last = deck.pop()!;
@@ -218,6 +222,7 @@ export function StickerBomb({
       born: number
     ) => {
       const node = document.createElement('div');
+      if (face === cpuFace) node.classList.add('sticker-bomb-name-chip');
       node.style.position = 'absolute';
       node.style.top = '0';
       node.style.left = '0';
@@ -449,12 +454,16 @@ export function StickerBomb({
         [0.54, 0.80],
         [0.36, 0.82],
       ];
-      for (let i = 0; i < initial; i++) {
+      const placeNameChip = cpuFace >= 0 && box().width >= 1440;
+      if (placeNameChip) {
+        make(cpuFace, 0.078, 0.405, -7, 0.64, now + 350);
+      }
+      for (let i = 0; i < initial - (placeNameChip ? 1 : 0); i++) {
         const [fx, fy] = spots[i % spots.length];
         make(
           draw(),
-          fx,
-          fy,
+          placeNameChip ? spots[i + 1][0] : fx,
+          placeNameChip ? spots[i + 1][1] : fy,
           (rand(i + 80) - 0.5) * 38,
           0.88 + rand(i + 120) * 0.24,
           now + 350 + i * 140
@@ -651,7 +660,7 @@ export function StickerBomb({
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        overflow: 'hidden',
+        overflow: 'visible',
         userSelect: 'none',
         touchAction: 'pan-y',
       }}
@@ -659,7 +668,7 @@ export function StickerBomb({
       <div
         ref={layer}
         aria-hidden="true"
-        style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1 }}
+        style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 1 }}
       />
       <div
         style={{

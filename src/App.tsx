@@ -20,6 +20,7 @@ export default function App() {
   const [aboutVisible, setAboutVisible] = useState(false);
   const [isDark, setIsDark] = useState(() => localStorage.getItem('hm-theme') === 'dark');
   const [activeSection, setActiveSection] = useState('home');
+  const [headerScrolled, setHeaderScrolled] = useState(false);
 
   const playDrawerSound = () => {
     try {
@@ -64,6 +65,13 @@ export default function App() {
     }, { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.1, 0.25, 0.5] });
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const updateHeader = () => setHeaderScrolled(window.scrollY > 24);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    return () => window.removeEventListener('scroll', updateHeader);
   }, []);
 
   useEffect(() => {
@@ -139,15 +147,9 @@ export default function App() {
       {/* SLIDE 1: Clean Landing Hero with Tech StickerBomb */}
       <StickerBomb id="home" initial={10} limit={22} size={0.82}>
         {/* Top Navigation with Hand-Drawn Ruffled Lines & Looping Runner */}
-        <div
-          style={{
-            width: '100%',
-            maxWidth: '1440px',
-            margin: '1.25rem auto 0',
-            padding: '0 2rem',
-          }}
-        >
+        <div className={`site-header-shell${headerScrolled ? ' is-scrolled' : ''}`}>
           <header
+            className="site-nav-header"
             style={{
               position: 'relative',
               width: '100%',
@@ -156,8 +158,6 @@ export default function App() {
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: '1.5rem',
-              background: 'rgba(255, 255, 255, 0.08)',
-              backdropFilter: 'blur(8px)',
               borderRadius: '16px',
             }}
           >
@@ -270,6 +270,7 @@ export default function App() {
             </nav>
           </header>
         </div>
+        <div className="site-header-spacer" aria-hidden="true" />
 
         {/* Hero Content */}
         <div
