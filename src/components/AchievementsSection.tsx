@@ -1,12 +1,10 @@
-import { type CSSProperties, useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { WavyBarsBg } from './WavyBarsBg';
 
 interface AchievementsSectionProps {
   isDark: boolean;
 }
-
-const placeholders = Array.from({ length: 6 }, (_, index) => index + 1);
 
 export function AchievementsSection({ isDark }: AchievementsSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -33,32 +31,57 @@ export function AchievementsSection({ isDark }: AchievementsSectionProps) {
       className={`achievements-slide${isDark ? ' achievements-slide-dark' : ''}${revealed ? ' achievements-visible' : ''}`}
       aria-labelledby="achievements-title"
     >
-      <WavyBarsBg isDark={isDark} />
+      <div className="achievement-wave"><WavyBarsBg isDark={isDark} /></div>
       <div className="achievements-content">
         <header className="achievements-heading" data-grid-avoid>
           <span>ACHIEVEMENTS</span>
           <h2 id="achievements-title">Milestones<span>.</span></h2>
-          <p>A space for awards, recognition, and memorable moments.</p>
+          <p>Research, recognition, and ideas built to make a difference.</p>
         </header>
 
-        <div className="achievement-grid" aria-label="Milestone placeholders">
-          {placeholders.map((number) => (
-            <article className="achievement-card" key={number} style={{ '--card-index': number - 1 } as CSSProperties}>
-              <div className="achievement-art" aria-hidden="true">
-                <span className="achievement-art-index">MILESTONE / {String(number).padStart(2, '0')}</span>
-                <div className="achievement-art-mark"><Sparkles size={22} strokeWidth={1.5} /></div>
-                <span className="achievement-art-hint">IMAGE TO BE ADDED</span>
+        <article className="achievement-feature">
+          <figure className="achievement-photo">
+            <img
+              src="/achievements/lpu-young-innovator-award.jpg"
+              alt="Young Innovator award trophy at a Lovely Professional University event"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Lovely Professional University · School of Computer Science &amp; Engineering</figcaption>
+          </figure>
+
+          <div className="achievement-story">
+            <p className="achievement-kicker">RESEARCH &amp; INNOVATION <span>01</span></p>
+            <h3>Young Innovator Award</h3>
+            <p className="achievement-lead">
+              Recognized by LPU for research and development work focused on safer digital communication.
+            </p>
+
+            <dl className="achievement-facts">
+              <div>
+                <dt>Patent research</dt>
+                <dd>AI-powered real-time detection of voice-call phishing attacks.</dd>
               </div>
-              <div className="achievement-card-caption">
-                <div>
-                  <span className="achievement-card-number">0{number}</span>
-                  <h3>Milestone {String(number).padStart(2, '0')}</h3>
-                </div>
-                <ArrowUpRight className="achievement-card-arrow" size={19} aria-hidden="true" />
+              <div>
+                <dt>Problem addressed</dt>
+                <dd>Detecting and blocking social-engineering voice attacks to help reduce cyber fraud.</dd>
               </div>
-            </article>
-          ))}
-        </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>Turning applied research into practical protection for everyday communication.</dd>
+              </div>
+            </dl>
+
+            <a
+              className="achievement-link"
+              href="https://ai-voice-phishing-detect-7fuma8s.gamma.site/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View research overview <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          </div>
+        </article>
       </div>
     </section>
   );
