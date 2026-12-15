@@ -128,7 +128,8 @@ body.dark-mode .btn-secondary {
 .portfolio-shell { display: flex; width: 100%; height: 100vh; height: 100dvh; flex-direction: column; overflow: hidden; }
 .site-header-shell { position: relative; z-index: 1000; flex: 0 0 auto; width: min(100%, 1440px); margin: .65rem auto .5rem; padding-inline: 2rem; }
 .site-nav-header { width: 100%; padding: 1.05rem 1.55rem !important; background: rgba(22, 20, 24, .88); border: 1px solid rgba(255,255,255,.16); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); isolation: isolate; transition: background-color .28s ease, border-color .28s ease, box-shadow .28s ease; }
-.site-header-shell.is-scrolled .site-nav-header { background: rgba(22, 20, 24, .96); border-color: rgba(255,255,255,.22); box-shadow: 0 8px 28px rgba(0,0,0,.24); }
+.site-header-shell.is-scrolled { border: 1px solid rgba(255,255,255,.18); border-radius: 20px; background: rgba(19,20,24,.88); -webkit-backdrop-filter: blur(20px) saturate(125%); backdrop-filter: blur(20px) saturate(125%); box-shadow: 0 12px 34px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.12); }
+.site-header-shell.is-scrolled .site-nav-header { background: rgba(22, 20, 24, .72); border-color: rgba(255,255,255,.22); box-shadow: 0 5px 20px rgba(0,0,0,.14); }
 .page-scroll { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scroll-padding-top: 1rem; scrollbar-gutter: stable; }
 .sticker-bomb-name-chip { pointer-events: none !important; }
 #home { min-height: calc(100svh - 7.5rem) !important; scroll-margin-top: 1rem; }
