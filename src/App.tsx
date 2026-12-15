@@ -334,10 +334,10 @@ export default function App() {
             >
               See My Builds <ArrowUpRight size={18} />
             </a>
-            <button className="btn-secondary">
+            <a className="btn-secondary" href="mailto:harshitmehta1012@gmail.com">
               <Mail size={17} />
               Contact Me
-            </button>
+            </a>
           </div>
         </div>
 
