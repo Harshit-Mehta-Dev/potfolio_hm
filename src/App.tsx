@@ -267,6 +267,7 @@ export default function App() {
             </nav>
           </header>
         </div>
+        <div className="site-header-spacer" aria-hidden="true" />
       {/* SLIDE 1: Clean Landing Hero with Tech StickerBomb */}
       <StickerBomb id="home" initial={10} limit={22} size={0.82}>
 
