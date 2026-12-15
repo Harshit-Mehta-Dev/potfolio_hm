@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Globe2, Mail, Phone } from 'lucide-react';
+import { ArrowUpRight, FileDown, Globe2, Mail, Phone } from 'lucide-react';
+import { StringTieFooter } from './StringTieFooter';
 
 const contactLinks = [
   {
@@ -26,6 +27,11 @@ const contactLinks = [
     label: 'Previous portfolio',
     detail: 'Browse the earlier portfolio site',
     href: 'https://harshitmehta1012.wixsite.com/webportfolio',
+  },
+  {
+    label: 'Download my CV',
+    detail: 'Résumé · PDF',
+    href: '/documents/Harshit-Mehta-CV.pdf',
   },
 ];
 
@@ -63,19 +69,20 @@ export function ContactSection() {
 
           <div className="contact-links" aria-label="Contact and portfolio links">
             {contactLinks.map((link, index) => (
-              <a className="contact-link-card" href={link.href} key={link.label} target={link.href.startsWith('https:') ? '_blank' : undefined} rel="noreferrer">
+              <a className="contact-link-card" href={link.href} key={link.label} target={link.href.startsWith('https:') ? '_blank' : undefined} rel={link.href.startsWith('https:') ? 'noreferrer' : undefined} download={link.href.endsWith('.pdf') ? 'Harshit-Mehta-CV.pdf' : undefined}>
                 <span className="contact-link-number">0{index + 1}</span>
                 <span className="contact-link-copy">
                   <strong>{link.label}</strong>
                   <span>{link.detail}</span>
                 </span>
-                {link.href.startsWith('mailto:') ? <Mail aria-hidden="true" /> : link.href.startsWith('tel:') ? <Phone aria-hidden="true" /> : index === contactLinks.length - 1 ? <Globe2 aria-hidden="true" /> : <ArrowUpRight aria-hidden="true" />}
+                {link.href.startsWith('mailto:') ? <Mail aria-hidden="true" /> : link.href.startsWith('tel:') ? <Phone aria-hidden="true" /> : link.href.endsWith('.pdf') ? <FileDown aria-hidden="true" /> : index === 4 ? <Globe2 aria-hidden="true" /> : <ArrowUpRight aria-hidden="true" />}
               </a>
             ))}
           </div>
         </div>
         <div className="contact-slide-footer"><span>HARSHIT MEHTA</span><span>THANKS FOR STOPPING BY <span aria-hidden="true">↗</span></span></div>
       </div>
+      <StringTieFooter />
     </section>
   );
 }
