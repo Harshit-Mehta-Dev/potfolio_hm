@@ -331,12 +331,12 @@ body.dark-mode .contact-slide-inner { border-color: rgba(255,255,255,.24); backg
 .string-tie-bottomline a svg { width: 1rem; height: 1rem; }
 /* The envelope and its tie continue the contact slide without exposing the warm page gradient. */
 .contact-slide { grid-template-rows: max-content max-content max-content; }
-.string-tie-envelope { height: calc(var(--paper-height) + 285px); }
+.string-tie-envelope { height: calc(var(--paper-height) + 410px); }
 .string-tie-paper {
   background-color: #f8f8f5;
   background-image: repeating-linear-gradient(0deg, rgba(44, 38, 30, .018) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(44, 38, 30, .012) 0 1px, transparent 1px 6px);
 }
-.string-tie-fasteners { position: absolute; z-index: 4; top: calc(var(--paper-height) - 205px); left: 50%; width: min(360px, 88vw); aspect-ratio: 280 / 380; transform: translateX(-50%); }
+.string-tie-fasteners { position: absolute; z-index: 4; top: calc(var(--paper-height) - 100px); left: 50%; width: min(360px, 88vw); aspect-ratio: 280 / 380; transform: translateX(-50%); }
 .string-tie-cord { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: none; }
 .string-tie-cord-shadow { stroke: rgba(8, 16, 38, .55); stroke-width: 11; }
 .string-tie-cord-line { stroke: #2059cf; stroke-width: 5; }
