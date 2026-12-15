@@ -10,26 +10,28 @@ const educationSteps = [
 export function EducationFeatureSteps() {
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const timerRef = useRef(0);
+  const progressRef = useRef(0);
   const step = educationSteps[active];
 
   useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => {
-      timerRef.current += 1;
-      setProgress((timerRef.current / 50) * 100);
-      if (timerRef.current >= 50) {
-        timerRef.current = 0;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const nextProgress = progressRef.current + 2;
+      if (nextProgress >= 100) {
+        progressRef.current = 0;
         setProgress(0);
         setActive((index) => (index + 1) % educationSteps.length);
+      } else {
+        progressRef.current = nextProgress;
+        setProgress(nextProgress);
       }
     }, 100);
     return () => window.clearInterval(timer);
-  }, [paused, active]);
+  }, []);
 
   const selectStep = (index: number) => {
-    timerRef.current = 0;
+    progressRef.current = 0;
     setProgress(0);
     setActive(index);
   };
@@ -39,10 +41,6 @@ export function EducationFeatureSteps() {
       id="education"
       className="education-feature-slide"
       aria-labelledby="education-title"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }}
     >
       <div className="education-feature-wrap">
         <header className="education-feature-heading">
