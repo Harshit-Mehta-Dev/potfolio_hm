@@ -44,6 +44,18 @@ const achievements = [
     category: 'GOOGLE DEVFEST 2025 · JALANDHAR',
     title: 'Insights & Learning',
     lead: 'Explored current approaches to building safer, more capable AI applications across Google’s developer ecosystem.',
+    images: [
+      {
+        src: '/achievements/devfest-jalandhar-portrait.jpg',
+        alt: 'Harshit at the DevFest Jalandhar 2025 event backdrop',
+        caption: 'DevFest Jalandhar · 2025',
+      },
+      {
+        src: '/achievements/devfest-jalandhar-venue.jpg',
+        alt: 'DevFest Jalandhar 2025 auditorium and stage',
+        caption: 'Event venue',
+      },
+    ],
     facts: [
       ['Gemini & GenAI', 'Explored Gemini 3 and building and scaling generative AI applications with Google Cloud Run.'],
       ['AI for operations', 'Studied ChatYourOps and Grafana AI Agents for monitoring and operational workflows.'],
@@ -90,13 +102,22 @@ export function AchievementsSection({ isDark }: AchievementsSectionProps) {
         </header>
 
         {achievements.map((achievement) => (
-          <article className={`achievement-feature${achievement.image ? '' : ' achievement-feature--text-only'}`} key={achievement.number}>
-            {achievement.image && (
+          <article className={`achievement-feature${achievement.images ? ' achievement-feature--gallery' : achievement.image ? '' : ' achievement-feature--text-only'}`} key={achievement.number}>
+            {achievement.images ? (
+              <div className="achievement-gallery">
+                {achievement.images.map((image) => (
+                  <figure className="achievement-photo" key={image.src}>
+                    <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+                    <figcaption>{image.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : achievement.image ? (
               <figure className="achievement-photo">
                 <img src={achievement.image} alt={achievement.imageAlt} loading="lazy" decoding="async" />
                 <figcaption>{achievement.caption}</figcaption>
               </figure>
-            )}
+            ) : null}
             <div className="achievement-story">
               <p className="achievement-kicker">{achievement.category}<span>{achievement.number}</span></p>
               <h3>{achievement.title}</h3>
