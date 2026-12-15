@@ -10,6 +10,7 @@ import { TechCloudSection } from './components/TechCloudSection';
 import { CertificateCarousel } from './components/CertificateCarousel';
 import { FaqDrawer } from './components/ui/faq-drawer';
 import { AchievementsSection } from './components/AchievementsSection';
+import { EducationFeatureSteps } from './components/EducationFeatureSteps';
 
 export default function App() {
   const aboutRef = useRef<HTMLElement | null>(null);
@@ -592,12 +593,7 @@ export default function App() {
       <AchievementsSection isDark={isDark} />
 
       {/* SLIDE 7: Education — content will be added next */}
-      <section id="education" className="education-slide" aria-labelledby="education-title">
-        <div className="education-slide-heading">
-          <span>07 / EDUCATION</span>
-          <h2 id="education-title">Education<span>.</span></h2>
-        </div>
-      </section>
+      <EducationFeatureSteps />
     </div>
   );
 }
