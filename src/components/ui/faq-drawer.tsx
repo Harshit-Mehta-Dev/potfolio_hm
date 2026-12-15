@@ -77,7 +77,7 @@ const CARDS: readonly ProjectCard[] = Object.freeze([
     id: 'outpost', tab: 'Realtime',
     q: 'Outpost · Tactical Cloud Basecamp',
     a: 'A real-time communications ecosystem engineered for low latency, with synchronized desktop and mobile experiences and a single-digit millisecond latency target.',
-    image: '/projects/outpost-preview.png',
+    image: '/projects/outpost-preview.jpg',
     imageAlt: 'Outpost real-time communications platform homepage',
     href: 'https://outpost-app-a0c.pages.dev',
     linkLabel: 'Open Outpost',
@@ -94,7 +94,7 @@ const CARDS: readonly ProjectCard[] = Object.freeze([
     id: 'freelancepay', tab: 'Finance',
     q: 'FreelancePay · Freelancer Finance Dashboard',
     a: 'A centralized finance workspace for freelancers to organize technology-related expenses, purchases, subscriptions, and cash flow.',
-    image: '/projects/freelancepay-preview.png',
+    image: '/projects/freelancepay-preview.jpg',
     imageAlt: 'FreelancePay dashboard for managing freelance finances',
     href: 'https://freelance-pay-cloud.pages.dev/',
     linkLabel: 'Open FreelancePay',
@@ -110,7 +110,7 @@ const CARDS: readonly ProjectCard[] = Object.freeze([
     id: 'diabetes-care', tab: 'Health',
     q: 'DiabetesCare · Management Assistant',
     a: 'A full-stack diabetes management website combining health tracking, an AI assistant, and practical care tools in one dashboard.',
-    image: '/projects/diabetes-care-preview.png',
+    image: '/projects/diabetes-care-preview.jpg',
     imageAlt: 'DiabetesCare AI assistant dashboard with blood sugar and care topics',
     href: 'https://diabetes-care-website.vercel.app/',
     linkLabel: 'Open DiabetesCare',
@@ -245,7 +245,7 @@ function mount(host: HTMLElement, opts: FaqDrawerOptions = {}) {
         <span class="fq-mark" aria-hidden="true"></span>
       </summary>
       <div class="fq-face">
-        ${c.image ? `<img class="fq-project-image" src="${esc(safeHref(c.image, '#projects'))}" alt="${esc(c.imageAlt || '')}" loading="lazy">` : ''}
+          ${c.image ? `<img class="fq-project-image" src="${esc(safeHref(c.image, '#projects'))}" alt="${esc(c.imageAlt || '')}" loading="lazy" decoding="async">` : ''}
         <p class="fq-a">${esc(c.a)}</p>
         ${c.details?.length ? `<div class="fq-project-details">${c.details.map((detail) => `<p><strong>${esc(detail.label)}:</strong> ${esc(detail.value)}</p>`).join('')}</div>` : ''}
         ${c.skills?.length ? `<div class="fq-project-skills" aria-label="Skills used in this project"><span class="fq-project-skills-label">Skills</span>${c.skills.map((skill) => `<span class="fq-project-skill">#${esc(skill)}</span>`).join('')}</div>` : ''}
