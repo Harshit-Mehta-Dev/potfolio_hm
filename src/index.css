@@ -263,6 +263,8 @@ body.dark-mode .education-slide-heading > span { color: #FFD38B; }
 .achievements-slide-dark .achievement-facts > div { border-color: rgba(240,239,224,.22); }
 .achievements-slide-dark .achievement-link { color: #83D7EA; }
 .achievement-story h3 { max-width: 15ch; margin-top: 1.2rem; font: 750 clamp(2rem, 4vw, 3.35rem)/1.04 Syne, sans-serif; letter-spacing: -.045em; text-wrap: balance; }
+.achievements-slide:not(.achievements-slide-dark) .achievement-story h3 { color: #FFFFFF; text-shadow: 0 1px 2px rgba(18,38,77,.22); }
+.achievements-slide-dark .achievement-story h3 { color: #FFFFFF; }
 .achievement-lead { max-width: 44ch; margin-top: 1rem; color: #E3EFFB; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.65; }
 .achievement-facts { margin: 1.8rem 0 0; }
 .achievement-facts > div { display: grid; grid-template-columns: minmax(105px, .34fr) minmax(0, 1fr); gap: 1rem; padding: .9rem 0; border-top: 1px solid rgba(255,255,255,.32); }
